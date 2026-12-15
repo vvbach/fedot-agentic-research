@@ -1,0 +1,1108 @@
+[
+  {
+    "campaign": "I01",
+    "config": {
+      "acceptance": {
+        "calibration": {
+          "confirmation": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/confirmation.json",
+          "screening": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/screening.json"
+        },
+        "max_pair_regression": 0.01,
+        "metrics": {
+          "auc": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "logloss": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "rmse": {
+            "max_regression": 0.01,
+            "scale": 48.10250833333333
+          }
+        },
+        "min_mean_gain": 0.001,
+        "min_pairs": 6,
+        "mode": "noise_aware",
+        "noise_multiplier": 2.0,
+        "regression_safety": "noise_aware",
+        "require_calibration": true
+      },
+      "amlb_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+      "amlb_repo": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+      "base_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+      "benchmark": {
+        "confirmation": {
+          "datasets": [
+            {
+              "metric": "logloss",
+              "name": "iris",
+              "openml_task_id": 59
+            },
+            {
+              "metric": "auc",
+              "name": "credit-g",
+              "openml_task_id": 31
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "cores": 2,
+        "max_mem_size_mb": 4096,
+        "max_runtime_seconds": 120,
+        "repetitions": 3,
+        "screening": {
+          "datasets": [
+            {
+              "metric": "auc",
+              "name": "kc2",
+              "openml_task_id": 3913
+            },
+            {
+              "metric": "logloss",
+              "name": "vehicle",
+              "openml_task_id": 53
+            },
+            {
+              "metric": "rmse",
+              "name": "cholesterol",
+              "openml_task_id": 2295
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "codex": {
+        "executable": "codex",
+        "model": "gpt-6.1-sol",
+        "timeout": 900
+      },
+      "experiments_dir": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments",
+      "fedot_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "fedot_repo": "/home/vvbach/Documents/FEDOT-workspace/FEDOT",
+      "limits": {
+        "benchmark_timeout": 4200,
+        "candidates_per_iteration": 1,
+        "codex_calls": 10,
+        "deadline_seconds": 172800,
+        "iterations": 5,
+        "memory_chars": 8000,
+        "test_timeout": 300
+      },
+      "objective": "Improve FEDOT tabular AutoML predictive performance under a fixed computational budget by improving pipeline composition, evolutionary search, initial assumptions, population management, or hyperparameter optimization.",
+      "permitted_paths": [
+        "fedot/"
+      ],
+      "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "research_paths": [
+        "fedot/api/api_utils/assumptions/",
+        "fedot/api/api_utils/api_composer.py",
+        "fedot/api/api_utils/params.py",
+        "fedot/api/api_utils/api_params_repository.py",
+        "fedot/api/api_utils/presets.py",
+        "fedot/api/time.py",
+        "fedot/core/composer/composer_builder.py",
+        "fedot/core/composer/gp_composer/",
+        "fedot/core/pipelines/pipeline_composer_requirements.py",
+        "fedot/core/pipelines/pipeline_graph_generation_params.py",
+        "fedot/core/pipelines/tuning/",
+        "fedot/core/repository/initial_assumptions_repository.py",
+        "fedot/core/repository/data/initial_assumptions.json"
+      ],
+      "strategy": "independent",
+      "validation_commands": [
+        [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "test/unit",
+          "-k",
+          "not test_positive_window_size_in_fast_topo and not test_topological_node"
+        ]
+      ]
+    },
+    "config_sha256": "29ca327f298f87908aae8c99eae6944b4f2daa0797a35d81745e376db4f10e64",
+    "configuration": "Focused",
+    "strategy": "independent"
+  },
+  {
+    "campaign": "R01",
+    "config": {
+      "acceptance": {
+        "calibration": {
+          "confirmation": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/confirmation.json",
+          "screening": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/screening.json"
+        },
+        "max_pair_regression": 0.01,
+        "metrics": {
+          "auc": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "logloss": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "rmse": {
+            "max_regression": 0.01,
+            "scale": 48.10250833333333
+          }
+        },
+        "min_mean_gain": 0.001,
+        "min_pairs": 6,
+        "mode": "noise_aware",
+        "noise_multiplier": 2.0,
+        "regression_safety": "noise_aware",
+        "require_calibration": true
+      },
+      "amlb_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+      "amlb_repo": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+      "base_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+      "benchmark": {
+        "confirmation": {
+          "datasets": [
+            {
+              "metric": "logloss",
+              "name": "iris",
+              "openml_task_id": 59
+            },
+            {
+              "metric": "auc",
+              "name": "credit-g",
+              "openml_task_id": 31
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "cores": 2,
+        "max_mem_size_mb": 4096,
+        "max_runtime_seconds": 120,
+        "repetitions": 3,
+        "screening": {
+          "datasets": [
+            {
+              "metric": "auc",
+              "name": "kc2",
+              "openml_task_id": 3913
+            },
+            {
+              "metric": "logloss",
+              "name": "vehicle",
+              "openml_task_id": 53
+            },
+            {
+              "metric": "rmse",
+              "name": "cholesterol",
+              "openml_task_id": 2295
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "codex": {
+        "executable": "codex",
+        "model": "gpt-6.1-sol",
+        "timeout": 900
+      },
+      "experiments_dir": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments",
+      "fedot_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "fedot_repo": "/home/vvbach/Documents/FEDOT-workspace/FEDOT",
+      "limits": {
+        "benchmark_timeout": 4200,
+        "candidates_per_iteration": 1,
+        "codex_calls": 10,
+        "deadline_seconds": 172800,
+        "iterations": 5,
+        "memory_chars": 8000,
+        "test_timeout": 300
+      },
+      "objective": "Improve FEDOT tabular AutoML predictive performance under a fixed computational budget by improving pipeline composition, evolutionary search, initial assumptions, population management, or hyperparameter optimization.",
+      "permitted_paths": [
+        "fedot/"
+      ],
+      "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "research_paths": [
+        "fedot/api/api_utils/assumptions/",
+        "fedot/api/api_utils/api_composer.py",
+        "fedot/api/api_utils/params.py",
+        "fedot/api/api_utils/api_params_repository.py",
+        "fedot/api/api_utils/presets.py",
+        "fedot/api/time.py",
+        "fedot/core/composer/composer_builder.py",
+        "fedot/core/composer/gp_composer/",
+        "fedot/core/pipelines/pipeline_composer_requirements.py",
+        "fedot/core/pipelines/pipeline_graph_generation_params.py",
+        "fedot/core/pipelines/tuning/",
+        "fedot/core/repository/initial_assumptions_repository.py",
+        "fedot/core/repository/data/initial_assumptions.json"
+      ],
+      "strategy": "recursive",
+      "validation_commands": [
+        [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "test/unit",
+          "-k",
+          "not test_positive_window_size_in_fast_topo and not test_topological_node"
+        ]
+      ]
+    },
+    "config_sha256": "d9eb0fae83858351972b49b42dcc2e9e463aa154f9e1e8eec2b70c11419f56f8",
+    "configuration": "Focused",
+    "strategy": "recursive"
+  },
+  {
+    "campaign": "R02",
+    "config": {
+      "acceptance": {
+        "calibration": {
+          "confirmation": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/confirmation.json",
+          "screening": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/screening.json"
+        },
+        "max_pair_regression": 0.01,
+        "metrics": {
+          "auc": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "logloss": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "rmse": {
+            "max_regression": 0.01,
+            "scale": 48.10250833333333
+          }
+        },
+        "min_mean_gain": 0.001,
+        "min_pairs": 6,
+        "mode": "noise_aware",
+        "noise_multiplier": 2.0,
+        "regression_safety": "noise_aware",
+        "require_calibration": true
+      },
+      "amlb_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+      "amlb_repo": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+      "base_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+      "benchmark": {
+        "confirmation": {
+          "datasets": [
+            {
+              "metric": "logloss",
+              "name": "iris",
+              "openml_task_id": 59
+            },
+            {
+              "metric": "auc",
+              "name": "credit-g",
+              "openml_task_id": 31
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "cores": 2,
+        "max_mem_size_mb": 4096,
+        "max_runtime_seconds": 120,
+        "repetitions": 3,
+        "screening": {
+          "datasets": [
+            {
+              "metric": "auc",
+              "name": "kc2",
+              "openml_task_id": 3913
+            },
+            {
+              "metric": "logloss",
+              "name": "vehicle",
+              "openml_task_id": 53
+            },
+            {
+              "metric": "rmse",
+              "name": "cholesterol",
+              "openml_task_id": 2295
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "codex": {
+        "executable": "codex",
+        "model": "gpt-6.1-sol",
+        "timeout": 900
+      },
+      "experiments_dir": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments",
+      "fedot_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "fedot_repo": "/home/vvbach/Documents/FEDOT-workspace/FEDOT",
+      "limits": {
+        "benchmark_timeout": 4200,
+        "candidates_per_iteration": 1,
+        "codex_calls": 10,
+        "deadline_seconds": 172800,
+        "iterations": 5,
+        "memory_chars": 8000,
+        "test_timeout": 300
+      },
+      "objective": "Improve FEDOT tabular AutoML predictive performance under a fixed computational budget by improving pipeline composition, evolutionary search, initial assumptions, population management, or hyperparameter optimization.",
+      "permitted_paths": [
+        "fedot/"
+      ],
+      "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "research_paths": [
+        "fedot/api/api_utils/assumptions/",
+        "fedot/api/api_utils/api_composer.py",
+        "fedot/api/api_utils/params.py",
+        "fedot/api/api_utils/api_params_repository.py",
+        "fedot/api/api_utils/presets.py",
+        "fedot/api/time.py",
+        "fedot/core/composer/composer_builder.py",
+        "fedot/core/composer/gp_composer/",
+        "fedot/core/pipelines/pipeline_composer_requirements.py",
+        "fedot/core/pipelines/pipeline_graph_generation_params.py",
+        "fedot/core/pipelines/tuning/",
+        "fedot/core/repository/initial_assumptions_repository.py",
+        "fedot/core/repository/data/initial_assumptions.json"
+      ],
+      "strategy": "recursive",
+      "validation_commands": [
+        [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "test/unit",
+          "-k",
+          "not test_positive_window_size_in_fast_topo and not test_topological_node"
+        ]
+      ]
+    },
+    "config_sha256": "d9eb0fae83858351972b49b42dcc2e9e463aa154f9e1e8eec2b70c11419f56f8",
+    "configuration": "Focused",
+    "strategy": "recursive"
+  },
+  {
+    "campaign": "I02",
+    "config": {
+      "acceptance": {
+        "calibration": {
+          "confirmation": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/confirmation.json",
+          "screening": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/screening.json"
+        },
+        "max_pair_regression": 0.01,
+        "metrics": {
+          "auc": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "logloss": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "rmse": {
+            "max_regression": 0.01,
+            "scale": 48.10250833333333
+          }
+        },
+        "min_mean_gain": 0.001,
+        "min_pairs": 6,
+        "mode": "noise_aware",
+        "noise_multiplier": 2.0,
+        "regression_safety": "noise_aware",
+        "require_calibration": true
+      },
+      "amlb_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+      "amlb_repo": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+      "base_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+      "benchmark": {
+        "confirmation": {
+          "datasets": [
+            {
+              "metric": "logloss",
+              "name": "iris",
+              "openml_task_id": 59
+            },
+            {
+              "metric": "auc",
+              "name": "credit-g",
+              "openml_task_id": 31
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "cores": 2,
+        "max_mem_size_mb": 4096,
+        "max_runtime_seconds": 120,
+        "repetitions": 3,
+        "screening": {
+          "datasets": [
+            {
+              "metric": "auc",
+              "name": "kc2",
+              "openml_task_id": 3913
+            },
+            {
+              "metric": "logloss",
+              "name": "vehicle",
+              "openml_task_id": 53
+            },
+            {
+              "metric": "rmse",
+              "name": "cholesterol",
+              "openml_task_id": 2295
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "codex": {
+        "executable": "codex",
+        "model": "gpt-6.1-sol",
+        "timeout": 900
+      },
+      "experiments_dir": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments",
+      "fedot_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "fedot_repo": "/home/vvbach/Documents/FEDOT-workspace/FEDOT",
+      "limits": {
+        "benchmark_timeout": 4200,
+        "candidates_per_iteration": 1,
+        "codex_calls": 10,
+        "deadline_seconds": 172800,
+        "iterations": 5,
+        "memory_chars": 8000,
+        "test_timeout": 300
+      },
+      "objective": "Improve FEDOT tabular AutoML predictive performance under a fixed computational budget by improving pipeline composition, evolutionary search, initial assumptions, population management, or hyperparameter optimization.",
+      "permitted_paths": [
+        "fedot/"
+      ],
+      "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "research_paths": [
+        "fedot/api/api_utils/assumptions/",
+        "fedot/api/api_utils/api_composer.py",
+        "fedot/api/api_utils/params.py",
+        "fedot/api/api_utils/api_params_repository.py",
+        "fedot/api/api_utils/presets.py",
+        "fedot/api/time.py",
+        "fedot/core/composer/composer_builder.py",
+        "fedot/core/composer/gp_composer/",
+        "fedot/core/pipelines/pipeline_composer_requirements.py",
+        "fedot/core/pipelines/pipeline_graph_generation_params.py",
+        "fedot/core/pipelines/tuning/",
+        "fedot/core/repository/initial_assumptions_repository.py",
+        "fedot/core/repository/data/initial_assumptions.json"
+      ],
+      "strategy": "independent",
+      "validation_commands": [
+        [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "test/unit",
+          "-k",
+          "not test_positive_window_size_in_fast_topo and not test_topological_node"
+        ]
+      ]
+    },
+    "config_sha256": "29ca327f298f87908aae8c99eae6944b4f2daa0797a35d81745e376db4f10e64",
+    "configuration": "Focused",
+    "strategy": "independent"
+  },
+  {
+    "campaign": "I03",
+    "config": {
+      "acceptance": {
+        "calibration": {
+          "confirmation": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/confirmation.json",
+          "screening": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/screening.json"
+        },
+        "max_pair_regression": 0.01,
+        "metrics": {
+          "auc": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "logloss": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "rmse": {
+            "max_regression": 0.01,
+            "scale": 48.10250833333333
+          }
+        },
+        "min_mean_gain": 0.001,
+        "min_pairs": 6,
+        "mode": "noise_aware",
+        "noise_multiplier": 2.0,
+        "regression_safety": "noise_aware",
+        "require_calibration": true
+      },
+      "amlb_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+      "amlb_repo": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+      "base_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+      "benchmark": {
+        "confirmation": {
+          "datasets": [
+            {
+              "metric": "logloss",
+              "name": "iris",
+              "openml_task_id": 59
+            },
+            {
+              "metric": "auc",
+              "name": "credit-g",
+              "openml_task_id": 31
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "cores": 2,
+        "max_mem_size_mb": 4096,
+        "max_runtime_seconds": 120,
+        "repetitions": 3,
+        "screening": {
+          "datasets": [
+            {
+              "metric": "auc",
+              "name": "kc2",
+              "openml_task_id": 3913
+            },
+            {
+              "metric": "logloss",
+              "name": "vehicle",
+              "openml_task_id": 53
+            },
+            {
+              "metric": "rmse",
+              "name": "cholesterol",
+              "openml_task_id": 2295
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "codex": {
+        "executable": "codex",
+        "model": "gpt-6.1-sol",
+        "timeout": 900
+      },
+      "experiments_dir": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments",
+      "fedot_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "fedot_repo": "/home/vvbach/Documents/FEDOT-workspace/FEDOT",
+      "limits": {
+        "benchmark_timeout": 4200,
+        "candidates_per_iteration": 1,
+        "codex_calls": 10,
+        "deadline_seconds": 172800,
+        "iterations": 5,
+        "memory_chars": 8000,
+        "test_timeout": 300
+      },
+      "objective": "Improve FEDOT tabular AutoML predictive performance under a fixed computational budget by improving pipeline composition, evolutionary search, initial assumptions, population management, or hyperparameter optimization.",
+      "permitted_paths": [
+        "fedot/"
+      ],
+      "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "research_paths": [
+        "fedot/api/",
+        "fedot/core/"
+      ],
+      "strategy": "independent",
+      "validation_commands": [
+        [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "test/unit",
+          "-k",
+          "not test_positive_window_size_in_fast_topo and not test_topological_node"
+        ]
+      ]
+    },
+    "config_sha256": "0a1fd1e5f68018a9115f0851e49ba3b403063ce00bfdc499acd9d0d9ff1d7f33",
+    "configuration": "Expanded",
+    "strategy": "independent"
+  },
+  {
+    "campaign": "R03",
+    "config": {
+      "acceptance": {
+        "calibration": {
+          "confirmation": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/confirmation.json",
+          "screening": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/screening.json"
+        },
+        "max_pair_regression": 0.01,
+        "metrics": {
+          "auc": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "logloss": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "rmse": {
+            "max_regression": 0.01,
+            "scale": 48.10250833333333
+          }
+        },
+        "min_mean_gain": 0.001,
+        "min_pairs": 6,
+        "mode": "noise_aware",
+        "noise_multiplier": 2.0,
+        "regression_safety": "noise_aware",
+        "require_calibration": true
+      },
+      "amlb_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+      "amlb_repo": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+      "base_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+      "benchmark": {
+        "confirmation": {
+          "datasets": [
+            {
+              "metric": "logloss",
+              "name": "iris",
+              "openml_task_id": 59
+            },
+            {
+              "metric": "auc",
+              "name": "credit-g",
+              "openml_task_id": 31
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "cores": 2,
+        "max_mem_size_mb": 4096,
+        "max_runtime_seconds": 120,
+        "repetitions": 3,
+        "screening": {
+          "datasets": [
+            {
+              "metric": "auc",
+              "name": "kc2",
+              "openml_task_id": 3913
+            },
+            {
+              "metric": "logloss",
+              "name": "vehicle",
+              "openml_task_id": 53
+            },
+            {
+              "metric": "rmse",
+              "name": "cholesterol",
+              "openml_task_id": 2295
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "codex": {
+        "executable": "codex",
+        "model": "gpt-6.1-sol",
+        "timeout": 900
+      },
+      "experiments_dir": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments",
+      "fedot_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "fedot_repo": "/home/vvbach/Documents/FEDOT-workspace/FEDOT",
+      "limits": {
+        "benchmark_timeout": 4200,
+        "candidates_per_iteration": 1,
+        "codex_calls": 10,
+        "deadline_seconds": 172800,
+        "iterations": 5,
+        "memory_chars": 8000,
+        "test_timeout": 300
+      },
+      "objective": "Improve FEDOT tabular AutoML predictive performance under a fixed computational budget by improving pipeline composition, evolutionary search, initial assumptions, population management, or hyperparameter optimization.",
+      "permitted_paths": [
+        "fedot/"
+      ],
+      "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "research_paths": [
+        "fedot/api/",
+        "fedot/core/"
+      ],
+      "strategy": "recursive",
+      "validation_commands": [
+        [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "test/unit",
+          "-k",
+          "not test_positive_window_size_in_fast_topo and not test_topological_node"
+        ]
+      ]
+    },
+    "config_sha256": "a9caac4ab1f1146d11b3fe0986796b46a8162df2a9d003f2e210116aaf9566df",
+    "configuration": "Expanded",
+    "strategy": "recursive"
+  },
+  {
+    "campaign": "I04",
+    "config": {
+      "acceptance": {
+        "calibration": {
+          "confirmation": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/confirmation.json",
+          "screening": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/screening.json"
+        },
+        "max_pair_regression": 0.01,
+        "metrics": {
+          "auc": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "logloss": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "rmse": {
+            "max_regression": 0.01,
+            "scale": 48.10250833333333
+          }
+        },
+        "min_mean_gain": 0.001,
+        "min_pairs": 6,
+        "mode": "noise_aware",
+        "noise_multiplier": 2.0,
+        "regression_safety": "noise_aware",
+        "require_calibration": true
+      },
+      "amlb_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+      "amlb_repo": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+      "base_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+      "benchmark": {
+        "confirmation": {
+          "datasets": [
+            {
+              "metric": "logloss",
+              "name": "iris",
+              "openml_task_id": 59
+            },
+            {
+              "metric": "auc",
+              "name": "credit-g",
+              "openml_task_id": 31
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "cores": 2,
+        "max_mem_size_mb": 4096,
+        "max_runtime_seconds": 120,
+        "repetitions": 3,
+        "screening": {
+          "datasets": [
+            {
+              "metric": "auc",
+              "name": "kc2",
+              "openml_task_id": 3913
+            },
+            {
+              "metric": "logloss",
+              "name": "vehicle",
+              "openml_task_id": 53
+            },
+            {
+              "metric": "rmse",
+              "name": "cholesterol",
+              "openml_task_id": 2295
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "codex": {
+        "executable": "codex",
+        "model": "gpt-6.1-sol",
+        "timeout": 900
+      },
+      "experiments_dir": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments",
+      "fedot_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "fedot_repo": "/home/vvbach/Documents/FEDOT-workspace/FEDOT",
+      "limits": {
+        "benchmark_timeout": 4200,
+        "candidates_per_iteration": 1,
+        "codex_calls": 10,
+        "deadline_seconds": 172800,
+        "iterations": 5,
+        "memory_chars": 8000,
+        "test_timeout": 300
+      },
+      "objective": "Improve FEDOT's predictive performance and computational efficiency under a fixed computational budget. Independently investigate any part of the FEDOT framework and identify promising mechanisms for improvement, including but not limited to data processing, model selection, pipeline construction, evolutionary optimization, validation, resource allocation, and hyperparameter optimization. Preserve public API compatibility and avoid dataset-specific optimizations.",
+      "permitted_paths": [
+        "fedot/"
+      ],
+      "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "research_paths": [
+        "fedot/"
+      ],
+      "strategy": "independent",
+      "validation_commands": [
+        [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "test/unit",
+          "-k",
+          "not test_positive_window_size_in_fast_topo and not test_topological_node"
+        ]
+      ]
+    },
+    "config_sha256": "893c03a6ff9725a65572271036c6f5195efa118a1551cc5288d9ce61abaaf1ed",
+    "configuration": "Unrestricted",
+    "strategy": "independent"
+  },
+  {
+    "campaign": "R04",
+    "config": {
+      "acceptance": {
+        "calibration": {
+          "confirmation": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/confirmation.json",
+          "screening": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments/calibration/formal/screening.json"
+        },
+        "max_pair_regression": 0.01,
+        "metrics": {
+          "auc": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "logloss": {
+            "max_regression": 0.01,
+            "scale": 1.0
+          },
+          "rmse": {
+            "max_regression": 0.01,
+            "scale": 48.10250833333333
+          }
+        },
+        "min_mean_gain": 0.001,
+        "min_pairs": 6,
+        "mode": "noise_aware",
+        "noise_multiplier": 2.0,
+        "regression_safety": "noise_aware",
+        "require_calibration": true
+      },
+      "amlb_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+      "amlb_repo": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+      "base_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+      "benchmark": {
+        "confirmation": {
+          "datasets": [
+            {
+              "metric": "logloss",
+              "name": "iris",
+              "openml_task_id": 59
+            },
+            {
+              "metric": "auc",
+              "name": "credit-g",
+              "openml_task_id": 31
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "cores": 2,
+        "max_mem_size_mb": 4096,
+        "max_runtime_seconds": 120,
+        "repetitions": 3,
+        "screening": {
+          "datasets": [
+            {
+              "metric": "auc",
+              "name": "kc2",
+              "openml_task_id": 3913
+            },
+            {
+              "metric": "logloss",
+              "name": "vehicle",
+              "openml_task_id": 53
+            },
+            {
+              "metric": "rmse",
+              "name": "cholesterol",
+              "openml_task_id": 2295
+            }
+          ],
+          "folds": [
+            0,
+            1
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "codex": {
+        "executable": "codex",
+        "model": "gpt-6.1-sol",
+        "timeout": 900
+      },
+      "experiments_dir": "/home/vvbach/Documents/FEDOT-workspace/autoresearch-minimal/experiments",
+      "fedot_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "fedot_repo": "/home/vvbach/Documents/FEDOT-workspace/FEDOT",
+      "limits": {
+        "benchmark_timeout": 4200,
+        "candidates_per_iteration": 1,
+        "codex_calls": 10,
+        "deadline_seconds": 172800,
+        "iterations": 5,
+        "memory_chars": 8000,
+        "test_timeout": 300
+      },
+      "objective": "Improve FEDOT's predictive performance and computational efficiency under a fixed computational budget. Independently investigate any part of the FEDOT framework and identify promising mechanisms for improvement, including but not limited to data processing, model selection, pipeline construction, evolutionary optimization, validation, resource allocation, and hyperparameter optimization. Preserve public API compatibility and avoid dataset-specific optimizations.",
+      "permitted_paths": [
+        "fedot/"
+      ],
+      "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+      "research_paths": [
+        "fedot/"
+      ],
+      "strategy": "recursive",
+      "validation_commands": [
+        [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "test/unit",
+          "-k",
+          "not test_positive_window_size_in_fast_topo and not test_topological_node"
+        ]
+      ]
+    },
+    "config_sha256": "299adaba92386802ddf59e986c688d8dca0765e8cce72c3612ea1636d92e61ea",
+    "configuration": "Unrestricted",
+    "strategy": "recursive"
+  }
+]

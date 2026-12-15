@@ -1,0 +1,185 @@
+candidate_id,prior_candidate_id,within_campaign,relation,basis,both_manually_verified,exact_patch_duplicate,exact_hypothesis_duplicate
+I01-C03,I01-C02,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I01-C04,I01-C01,True,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I01-C05,I01-C02,True,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I01-C05,I01-C03,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R01-C02,I01-C01,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+R01-C02,I01-C04,False,exact_artifact_duplicate,patch,True,True,False
+R01-C03,I01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R01-C03,I01-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R01-C03,I01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R01-C04,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R01-C04,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R01-C04,R01-C02,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R01-C05,R01-C01,True,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+R02-C01,I01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R02-C01,I01-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R02-C01,I01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R02-C01,R01-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R02-C03,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R02-C03,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R02-C03,R01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R02-C03,R01-C04,False,exact_artifact_duplicate,patch,True,True,False
+R02-C04,R01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R02-C04,R01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C01,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C01,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C01,R01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C01,R01-C04,False,exact_artifact_duplicate,patch,True,True,False
+I02-C01,R02-C03,False,exact_artifact_duplicate,patch,True,True,False
+I02-C02,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C02,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C02,R01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C02,R01-C04,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I02-C02,R02-C03,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I02-C02,I02-C01,True,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I02-C03,R01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C03,R01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C03,R02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C04,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C04,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C04,R01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C04,R01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C04,R02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C04,I02-C01,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C04,I02-C02,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C05,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C05,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C05,R01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C05,R01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C05,R02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C05,I02-C01,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C05,I02-C02,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I02-C05,I02-C04,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C01,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C01,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C01,R01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C01,R01-C04,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I03-C01,R02-C03,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I03-C01,I02-C01,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I03-C01,I02-C02,False,exact_artifact_duplicate,patch,True,True,False
+I03-C01,I02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C01,I02-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C02,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C02,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C02,R01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C02,R01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C02,R02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C02,I02-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C02,I02-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C02,I02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C02,I02-C05,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I03-C02,I03-C01,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,R01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,R01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,R02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,I02-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,I02-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,I02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,I02-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,I03-C01,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C04,I03-C02,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C05,I01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C05,I01-C03,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I03-C05,I01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C05,R01-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I03-C05,R02-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C01,R01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C01,R01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C01,R02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C01,I02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C02,I01-C01,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+R03-C02,I01-C04,False,exact_artifact_duplicate,patch,True,True,False
+R03-C02,R01-C02,False,exact_artifact_duplicate,patch,True,True,False
+R03-C02,R01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C02,R02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C02,I02-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C02,I02-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C02,I02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C02,I02-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C02,I03-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C02,I03-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C02,I03-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C04,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C04,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C04,R01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C04,R01-C04,False,exact_artifact_duplicate,patch,True,True,False
+R03-C04,R02-C03,False,exact_artifact_duplicate,patch,True,True,False
+R03-C04,I02-C01,False,exact_artifact_duplicate,patch,True,True,False
+R03-C04,I02-C02,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+R03-C04,I02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C04,I02-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C04,I03-C01,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+R03-C04,I03-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C04,I03-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C04,R03-C02,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,I01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,I01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,R01-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,R01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,R02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,I02-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,I02-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,I02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,I02-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,I03-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,I03-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,I03-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,R03-C02,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R03-C05,R03-C04,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C01,R03-C03,False,exact_artifact_duplicate,patch,True,True,False
+I04-C02,R01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C02,R01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C02,R02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C02,I02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C02,R03-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C03,R01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C03,R01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C03,R02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C03,I02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C03,R03-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C03,I04-C02,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C04,R01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C04,R01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C04,R02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C04,I02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C04,R03-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C04,I04-C02,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C04,I04-C03,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C05,R01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C05,R01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C05,R02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C05,I02-C03,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+I04-C05,R03-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C05,I04-C02,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C05,I04-C03,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+I04-C05,I04-C04,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C02,R01-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C02,R01-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C02,R02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C02,I02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C02,R03-C01,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+R04-C02,I04-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C02,I04-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C02,I04-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C02,I04-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C03,R04-C01,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,I01-C01,False,equivalent_mechanism,provisional/reviewed causal fingerprint,True,False,False
+R04-C04,I01-C04,False,exact_artifact_duplicate,patch,True,True,False
+R04-C04,R01-C02,False,exact_artifact_duplicate,patch,True,True,False
+R04-C04,R01-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,R02-C03,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,I02-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,I02-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,I02-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,I02-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,I03-C01,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,I03-C02,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,I03-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,R03-C02,False,exact_artifact_duplicate,patch,True,True,False
+R04-C04,R03-C04,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C04,R03-C05,False,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C05,R04-C01,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False
+R04-C05,R04-C03,True,related_distinct,related group; different scope/operation/prior or implementation intent,True,False,False

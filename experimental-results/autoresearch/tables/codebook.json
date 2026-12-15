@@ -1,0 +1,29 @@
+{
+  "failure_units": "Job, comparison, validation, and subprocess categories are separate. Aggregate diagnostics are never extra failed jobs.",
+  "learning_reviews": [
+    "supported_adaptation",
+    "unsupported_repeat",
+    "no_identifiable_adaptation",
+    "uncertain",
+    "not_applicable"
+  ],
+  "mechanisms": {
+    "data_processing": "Preprocessing, encodings, missing values, target representation, and transformations.",
+    "evolutionary_search": "Structural operators, evolutionary schemes, and population/search dynamics.",
+    "hyperparameter_mutation": "How parent hyperparameters are inherited or perturbed by mutation.",
+    "hyperparameter_search_spaces": "Parameter support, distribution, or prior probability changes.",
+    "initial_assumptions": "Choice, ordering, or timing probe of default initial pipelines.",
+    "model_selection": "Selection/ranking of model families outside initial-pipeline ordering.",
+    "other": "Mechanisms not covered or insufficiently interpretable; retain review notes.",
+    "pipeline_composition": "Pipeline topology, graph construction, and composition constraints.",
+    "resource_allocation": "Population feasibility, time, CPU, memory, or tuning/composition budget allocation."
+  },
+  "relations": {
+    "equivalent_mechanism": "Same provisional/reviewed causal fingerprint with differing artifact bytes.",
+    "exact_artifact_duplicate": "Identical hypothesis JSON or nonempty patch bytes; identify which artifact matched.",
+    "new_mechanism": "No prior within-campaign fingerprint or related-group match.",
+    "related_distinct": "Same related mechanism group but a different causal fingerprint, scope, operation, or mixture probability."
+  },
+  "status": "Provisional rules; manual verification required. No classifier output is ground truth.",
+  "version": 1
+}

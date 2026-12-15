@@ -1,0 +1,29 @@
+[
+  {
+    "excerpt": "    if operation_parameters is not None:\n        parameter_properties = operation_parameters.get(parameter_name)\n        hyperopt_distribution = parameter_properties.get('hyperopt-dist')\n        sampling_scope = parameter_properties.get('sampling-scope')\n        if hyperopt_distribution == hp.loguniform:\n            sampling_scope = [np.log(x) for x in sampling_scope]\n        return hyperopt_distribution(label, *sampling_scope)\n    else:\n        return None\n",
+    "line": 137,
+    "match_found": true,
+    "mechanism": "GOLEM loguniform conversion",
+    "provenance": "Current installed/source snapshot; no per-campaign dependency source hash was recorded",
+    "sha256": "eb528137d8515d6c9661b5aacce8a1ce6922b1b6821f8d8744ee1ec3ce61b4e6",
+    "source": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/lib/python3.10/site-packages/golem/core/tuning/hyperopt_tuner.py"
+  },
+  {
+    "excerpt": "            categorical_ids, _ = find_categorical_columns(column_to_transform)\n            if categorical_ids:\n                # There is no need to perform converting (it was performed already)\n                return column_to_transform\n            # It is needed to apply fitted encoder to apply inverse transformation\n            transformed = self.target_encoders[main_target_source_name].inverse_transform(column_to_transform)\n\n            # Convert one-dimensional array into column\n            if len(transformed.shape) == 1:\n                transformed = transformed.reshape((-1, 1))",
+    "line": 497,
+    "match_found": true,
+    "mechanism": "FEDOT inverse target decoding",
+    "provenance": "Current installed/source snapshot; no per-campaign dependency source hash was recorded",
+    "sha256": "6f661ad23032737ffcee7df3d9715658616b552bae44559451e7189248ae73fb",
+    "source": "/home/vvbach/Documents/FEDOT-workspace/FEDOT/fedot/preprocessing/preprocessing.py"
+  },
+  {
+    "excerpt": "            maj_idx = np.where(target == unique[1])[0]\n        else:\n            min_idx = np.where(target == unique[1])[0]\n            maj_idx = np.where(target == unique[0])[0]\n\n        minority_data = np.hstack((features[min_idx], target[min_idx].reshape(-1, 1)))\n        majority_data = np.hstack((features[maj_idx], target[maj_idx].reshape(-1, 1)))\n\n        return minority_data, majority_data\n",
+    "line": 166,
+    "match_found": true,
+    "mechanism": "Possible resampling target promotion",
+    "provenance": "Current installed/source snapshot; no per-campaign dependency source hash was recorded",
+    "sha256": "d17c931b6f3f4e3192a91e1f3e9fbd7c73c61c7caf080a28dfcf0dc39b6e3d44",
+    "source": "/home/vvbach/Documents/FEDOT-workspace/FEDOT/fedot/core/operations/evaluation/operation_implementations/data_operations/sklearn_imbalanced_class.py"
+  }
+]

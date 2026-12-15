@@ -1,0 +1,19 @@
+severity,code,message,source
+warning,design_changed_from_previous_plan,Earlier plan has six campaigns; observed verified design has eight with scope/objective amendments.,
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,FORMAL_EXPERIMENTS.md
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,FORMAL_PROTOCOL.md
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,README.md
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,autoresearch/agent.py
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,autoresearch/runner.py
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,experiments/reproducibility-20261127T130406Z-1540bb60/calibration.json
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,experiments/reproducibility-20261127T155116Z-f3ceb4e5/calibration.json
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,formal.yaml
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,formal_campaigns.json
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,main.py
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,pilot.yaml
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,pilot2-calibrated.yaml
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,tests/test_benchmark_failures.py
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,tests/test_pilot2_methodology.py
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,tests/test_reproducibility.py
+warning,historical_freeze_reference_drift,Current file missing/different from prior protocol inventory; campaign config snapshots are authoritative.,tests/test_resume.py
+warning,unrestricted_prompt_still_restrictive,"Unrestricted objective/path context changed, but actual prefix still prioritizes tabular AutoML and avoids unrelated preprocessing.",
