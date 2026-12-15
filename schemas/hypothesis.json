@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "description", "target_files", "expected_improvement", "validation_plan", "algorithmic_limitation", "proposed_mechanism", "fixed_budget_rationale", "possible_regressions"],
+  "properties": {
+    "title": {"type": "string"},
+    "description": {"type": "string"},
+    "target_files": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "expected_improvement": {"type": "string"},
+    "validation_plan": {"type": "string"},
+    "algorithmic_limitation": {"type": "string"},
+    "proposed_mechanism": {"type": "string"},
+    "fixed_budget_rationale": {"type": "string"},
+    "possible_regressions": {"type": "string"}
+  }
+}

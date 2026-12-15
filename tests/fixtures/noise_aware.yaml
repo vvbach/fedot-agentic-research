@@ -1,0 +1,72 @@
+fedot_repo: ../FEDOT
+amlb_repo: ../automlbenchmark
+base_commit: af30920c620b8ef5dde1e09a8ee6604ee3344620
+strategy: independent
+objective: >-
+  Improve FEDOT tabular AutoML predictive performance under a fixed computational
+  budget by improving pipeline composition, evolutionary search, initial
+  assumptions, population management, or hyperparameter optimization.
+experiments_dir: experiments
+python: ../automlbenchmark/frameworks/FEDOT/venv/bin/python
+amlb_python: ../automlbenchmark/.venv/bin/python
+fedot_python: ../automlbenchmark/frameworks/FEDOT/venv/bin/python
+codex:
+  executable: codex
+  model: gpt-6.1-sol
+  timeout: 900
+limits:
+  iterations: 3
+  candidates_per_iteration: 1
+  codex_calls: 6
+  deadline_seconds: 172800  # 48 hours per strategy; sequential fits, terminal holdout.
+  test_timeout: 300
+  benchmark_timeout: 4200  # Per seed/arm/repetition: up to 3 datasets x 2 folds.
+  memory_chars: 8000
+permitted_paths: [fedot/]
+research_paths:
+  - fedot/api/api_utils/assumptions/
+  - fedot/api/api_utils/api_composer.py
+  - fedot/api/api_utils/params.py
+  - fedot/api/api_utils/api_params_repository.py
+  - fedot/api/api_utils/presets.py
+  - fedot/api/time.py
+  - fedot/core/composer/composer_builder.py
+  - fedot/core/composer/gp_composer/
+  - fedot/core/pipelines/pipeline_composer_requirements.py
+  - fedot/core/pipelines/pipeline_graph_generation_params.py
+  - fedot/core/pipelines/tuning/
+  - fedot/core/repository/initial_assumptions_repository.py
+  - fedot/core/repository/data/initial_assumptions.json
+validation_commands:
+  - ['{python}', -m, pytest, -q, test/unit, -k,
+     'not test_positive_window_size_in_fast_topo and not test_topological_node']
+benchmark:
+  repetitions: 3
+  screening:
+    datasets:
+      - {name: kc2, openml_task_id: 3913, metric: auc}
+      - {name: vehicle, openml_task_id: 53, metric: logloss}
+      - {name: cholesterol, openml_task_id: 2295, metric: rmse}
+    seeds: [42, 43, 44]
+    folds: [0, 1]
+  confirmation:
+    datasets:
+      - {name: iris, openml_task_id: 59, metric: logloss}
+      - {name: credit-g, openml_task_id: 31, metric: auc}
+    seeds: [42, 43, 44]
+    folds: [0, 1]
+  max_runtime_seconds: 120
+  cores: 2
+  max_mem_size_mb: 4096
+acceptance:
+  mode: noise_aware
+  regression_safety: noise_aware
+  require_calibration: true
+  min_pairs: 6
+  min_mean_gain: 0.001
+  max_pair_regression: 0.01
+  noise_multiplier: 2.0
+  metrics:
+    auc: {scale: 1.0, max_regression: 0.01}
+    logloss: {scale: 1.0, max_regression: 0.01}
+    rmse: {scale: 1.0, max_regression: 0.01}

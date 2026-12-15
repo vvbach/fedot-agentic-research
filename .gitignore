@@ -1,0 +1,52 @@
+# Local environments and dependencies
+.venv/
+venv/
+env/
+node_modules/
+/FEDOT/
+/automlbenchmark/
+# Python, tools and runtime caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.runtime/
+.DS_Store
+*.lock
+# Credentials and machine configuration
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+*.pem
+*.key
+credentials*
+# Temporary worktrees, downloaded data and fitted models
+worktrees/
+workspace/
+baseline-workspace/
+worktree/
+data/
+datasets/
+*.arff
+*.parquet
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+catboost_info/
+predictions.csv
+# Evidence and archives are external or restored locally.
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+/experiments/
