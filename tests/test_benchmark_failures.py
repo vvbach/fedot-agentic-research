@@ -44,6 +44,10 @@ def runtime(monkeypatch, c, plan=None):
     monkeypatch.setattr(benchmarks, 'constraint_preflight', Mock(return_value={'status': 'ok'}))
     monkeypatch.setattr(benchmarks, 'fedot_adapter_preflight', Mock(return_value={'status': 'ok'}))
     monkeypatch.setattr(runner, 'Agent', Mock(side_effect=AssertionError('No model calls')))
+    conditions = benchmarks.benchmark_conditions(c, 'screening')
+    monkeypatch.setattr(benchmarks, 'phase_calibration', lambda c, phase: {
+        'conditions': conditions, 'units': [dict(task=d['name'], seed=seed, fold=fold, metric=d['metric'], noise=0)
+        for d in conditions['datasets'] for seed in conditions['seeds'] for fold in conditions['folds']]})
     def process(command, cwd, timeout, log, **kwargs):
         artifact = Path(log).parent
         seed = int(command[command.index('-X')+1].split('=')[1])

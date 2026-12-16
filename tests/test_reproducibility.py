@@ -16,15 +16,16 @@ from autoresearch.memory import read
 
 def results(scores=(0.8, 0.9), metric='auc'):
     return {'status': 'ok', 'conditions': {'datasets': [{'name': 'data', 'metric': metric}],
-        'seeds': [42], 'folds': [0, 1]}, 'rows': [
+        'seeds': [42], 'folds': [0, 1], 'repetitions': 3}, 'rows': [
         {'task': 'data', 'seed': 42, 'fold': i, 'metric': metric, 'score': score,
-         'duration_seconds': 10 + i} for i, score in enumerate(scores)],
+         'duration_seconds': 10 + i, 'repetition': rep} for i, score in enumerate(scores) for rep in range(3)],
         'executions': [{'status': 'ok', 'seconds': 25}]}
 
 
 def test_repeat_calculations_and_runtime():
     a, b = results(), results((0.81, 0.88))
-    b['rows'][0]['duration_seconds'] = 12
+    for row in b['rows'][:3]:
+        row['duration_seconds'] = 12
     b['executions'][0]['seconds'] = 29
     r = reproducibility_report(a, b)
     assert r['status'] == 'ok'
@@ -51,23 +52,9 @@ def test_incomplete_repeat_is_inconclusive(kind):
     assert reproducibility_report(a, b)['status'] == 'inconclusive'
 
 
-@pytest.mark.parametrize('a,b,metric,outcome', [
-    (0.8, 0.801, 'auc', 'KEEP'), (-0.1, -0.09, 'neg_logloss', 'KEEP'),
-    (-0.001, -0.002, 'neg_logloss', 'REJECT'), (0.0, 1e-6, 'auc', 'KEEP'),
-    (0.8, 0.80001, 'auc', 'INCONCLUSIVE'), (0.8, 0.799999, 'auc', 'REJECT')])
-def test_existing_acceptance_semantics(a, b, metric, outcome):
-    baseline, candidate = results((a, a), metric), results((b, b), metric)
-    rules = {'min_pairs': 2, 'min_mean_gain': 0.001, 'max_pair_regression': 0.01}
-    assert evaluate(baseline, candidate, rules)['outcome'] == outcome
-    r = reproducibility_report(baseline, candidate)
-    assert r['status'] == 'ok'
-    assert r['pairs'][0]['relative_difference'] == pytest.approx(abs(b - a) / max(abs(a), 1e-12))
-
-
 def test_independent_baseline_repeats(tmp_path, monkeypatch):
     monkeypatch.setattr(workspace_tools, "git", Mock(return_value="b"*40))
     c = configuration.load_config(configuration.ROOT / 'tests/fixtures/legacy.yaml')
-    c['benchmark'].pop('repetitions', None)  # Historical configuration default.
     c['experiments_dir'] = str(tmp_path / 'experiments')
     before = copy.deepcopy(c)
     created, calls = [], []
@@ -76,13 +63,13 @@ def test_independent_baseline_repeats(tmp_path, monkeypatch):
         created.append((workspace, commit))
     def benchmark(config, state, workspace, artifact, phase):
         assert phase == 'screening' and workspace.exists()
-        artifact.mkdir()
+        artifact.mkdir(parents=True)
         (artifact / 'raw.csv').write_text('Preserved raw artifact')
         settings = config['benchmark']
         conditions = dict(settings[phase], **{k: settings[k] for k in
             ('max_runtime_seconds', 'cores', 'max_mem_size_mb')})
         calls.append((copy.deepcopy(conditions), workspace, artifact))
-        run_b = len(calls) % 2 == 0
+        run_b = workspace.name == 'run-b-workspace'
         return {'status': 'ok', 'conditions': conditions, 'rows': [
             {'task': d['name'], 'seed': seed, 'fold': fold, 'metric': d['metric'],
              'score': 0.81 if run_b else 0.8, 'duration_seconds': 11 if run_b else 10}
@@ -96,10 +83,11 @@ def test_independent_baseline_repeats(tmp_path, monkeypatch):
     monkeypatch.setattr(workspace_tools, 'remove_worktree', lambda repo, work: shutil.rmtree(work))
     monkeypatch.setattr(benchmarks, 'benchmark', benchmark)
     artifact = benchmarks.reproducibility(c)
-    assert len(calls) == 2 and calls[0][0] == calls[1][0]
+    assert len(calls) == 6 and calls[0][0] == calls[1][0]
     assert created[0][0] != created[1][0] and calls[0][2] != calls[1][2]
     assert all(commit == c['base_commit'] and not work.exists() for work, commit in created)
-    for label, (_, workspace, output) in zip(('run-a', 'run-b'), calls):
+    for label, workspace in zip(('run-a', 'run-b'), [item[0] for item in created]):
+        output = next(output for _, work, output in calls if work == workspace)
         assert (output / 'raw.csv').is_file()
         assert Path(read(artifact / (label + '.json'))['imports'][0]['fedot_file']).is_relative_to(workspace)
     report = read(artifact / 'report.json')
@@ -116,7 +104,6 @@ def test_independent_baseline_repeats(tmp_path, monkeypatch):
 
 def test_repeat_infrastructure_failure_preserved(tmp_path, monkeypatch):
     c = configuration.load_config(configuration.ROOT / 'tests/fixtures/legacy.yaml')
-    c['benchmark'].pop('repetitions', None)  # Historical configuration default.
     c['experiments_dir'] = str(tmp_path)
     monkeypatch.setattr(workspace_tools, 'create_worktree', lambda repo, work, commit: work.mkdir())
     monkeypatch.setattr(workspace_tools, 'remove_worktree', lambda repo, work: shutil.rmtree(work))
@@ -127,10 +114,9 @@ def test_repeat_infrastructure_failure_preserved(tmp_path, monkeypatch):
     assert 'Unavailable environment' in read(artifact / 'run-b.json')['error']
 
 
-@pytest.mark.parametrize('selection', ['unchanged', 'accepted_commit', 'accepted_workspace'])
+@pytest.mark.parametrize('selection', ['unchanged', 'accepted_commit'])
 def test_confirmation_selection(tmp_path, monkeypatch, selection):
     c = configuration.load_config(configuration.ROOT / 'tests/fixtures/legacy.yaml')
-    c['benchmark'].pop('repetitions', None)  # Historical configuration default.
     artifact = tmp_path / 'confirmation'
     work = tmp_path / 'accepted-source'
     work.mkdir()
@@ -140,30 +126,22 @@ def test_confirmation_selection(tmp_path, monkeypatch, selection):
     monkeypatch.setattr(workspace_tools, 'create_worktree', create)
     monkeypatch.setattr(workspace_tools, 'remove_worktree', lambda repo, path: shutil.rmtree(path))
     final = 'b' * 40 if selection == 'accepted_commit' else c['base_commit']
-    report = runner.confirmation(c, {}, artifact, final,
-                                work if selection == 'accepted_workspace' else None)
+    report = runner.confirmation(c, {}, artifact, final)
     if selection == 'unchanged':
         assert report == {'status': 'skipped', 'reason': 'NO_ACCEPTED_CANDIDATE'}
         benchmark.assert_not_called()
         create.assert_not_called()
     else:
-        assert benchmark.call_count == 2 and 'comparison' in report
-        if selection == 'accepted_workspace':
-            assert benchmark.call_args_list[1].args[2] == work
-        else:
-            assert [call.args[2] for call in create.call_args_list] == [c['base_commit'], final]
+        assert benchmark.call_count == 6 and 'comparison' in report
+        assert [call.args[2] for call in create.call_args_list] == [c['base_commit'], final]
     assert read(artifact / 'report.json') == report
 
 
-def test_cli_reproducibility_requires_authorization(monkeypatch, tmp_path):
-    c = {'current': 'config'}
-    run = Mock(return_value=tmp_path)
-    monkeypatch.setattr(main, 'load_config', lambda path: c)
-    monkeypatch.setattr(main, 'reproducibility', run)
-    monkeypatch.setattr(sys, 'argv', ['main.py', 'reproducibility'])
-    with pytest.raises(SystemExit):
+@pytest.mark.parametrize('args', [
+    ['reproducibility', '--authorize'], ['resume', '--candidate', '/unused', '--authorize']])
+def test_removed_cli_commands_fail_before_execution(monkeypatch, args):
+    monkeypatch.setattr(main, 'load_config', Mock(side_effect=AssertionError('No execution')))
+    monkeypatch.setattr(sys, 'argv', ['main.py', *args])
+    with pytest.raises(SystemExit) as error:
         main.main()
-    run.assert_not_called()
-    monkeypatch.setattr(sys, 'argv', ['main.py', 'reproducibility', '--authorize'])
-    assert main.main() == 0
-    run.assert_called_once_with(c)
+    assert error.value.code == 2

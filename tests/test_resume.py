@@ -1,4 +1,4 @@
-"""Candidate resume tests: all Git, Codex, validation and AMLB commands are mocked."""
+"""Campaign recovery, validation, worktree and adapter regression tests."""
 import copy
 import hashlib
 import json
@@ -25,7 +25,6 @@ PATCH = ('diff --git a/fedot/change.py b/fedot/change.py\n'
 @pytest.fixture
 def candidate(tmp_path):
     current = configuration.load_config(configuration.ROOT / 'tests/fixtures/legacy.yaml')
-    current['benchmark'].pop('repetitions', None)  # Historical configuration default.
     current['validation_commands'] = [['{python}', '-m', 'pytest', '-q', 'test/unit']]
     original = copy.deepcopy(current)
     original.update(base_commit='a' * 40, fedot_repo=str(tmp_path / 'FEDOT'))
@@ -33,23 +32,8 @@ def candidate(tmp_path):
     for key in ('python', 'amlb_python', 'fedot_python'):
         original[key] = '/old/env/bin/python'
     original['validation_commands'] = [['{python}', '-m', 'pytest', '-q', 'test/unit']]
-    hypothesis = {'title': 'Specific change', 'description': 'One FEDOT improvement',
-                  'target_files': ['fedot/change.py'], 'expected_improvement': 'Less work',
-                  'validation_plan': 'Use configured tests'}
     directory = tmp_path / 'original-run' / 'iteration-001-candidate-01'
     directory.mkdir(parents=True)
-    save(directory.parent / 'checkpoint.json', {
-        'config': original, 'config_sha256': hashlib.sha256(
-            json.dumps(original, sort_keys=True).encode()).hexdigest(),
-        'deadline': 1, 'calls': 2, 'phase': 'complete'})
-    save(directory / 'hypothesis.json', hypothesis)
-    save(directory / 'record.json', {
-        'candidate': directory.name, 'parent': 'c' * 40, 'hypothesis': hypothesis,
-        'decision': {'outcome': 'REJECT', 'reason': 'Previously misclassified'}})
-    save(directory / 'validation.json', {'status': 'invalid', 'commands': [{'returncode': 1}]})
-    save(directory / 'decision.json', {'outcome': 'REJECT'})
-    (directory / 'candidate.patch').write_bytes(PATCH.encode())
-    (directory / 'test-0.log').write_text('/old/env/bin/python: No module named pytest\n')
     return directory, current, original
 
 
@@ -61,12 +45,6 @@ def external(monkeypatch):
 
     def fake_git(repo, *args):
         if args[:2] == ('ls-files', '--others'):
-            return ''
-        if args[0] == 'write-tree':
-            return 'd' * 40
-        if args[0] == 'apply':
-            assert args[1:3] == ('--index', '--binary')
-            assert Path(args[3]).read_bytes() == PATCH.encode()
             return ''
         raise AssertionError(f'Unexpected Git command: {args}')
 
@@ -92,46 +70,8 @@ def external(monkeypatch):
     monkeypatch.setattr(benchmarks, 'process', mocks.process)
     monkeypatch.setattr(benchmarks, 'benchmark', mocks.benchmark)
     monkeypatch.setattr(runner, 'Agent', mocks.agent)
+    monkeypatch.setattr(benchmarks, 'require_calibrations', lambda c: None)
     return mocks
-
-
-def test_resume_preserves_artifacts_patch_and_settings(candidate, external):
-    directory, current, original = candidate
-    snapshot = {p: p.read_bytes() for p in directory.parent.rglob('*') if p.is_file()}
-    # Evaluation settings change, while source identity and original artifacts stay fixed.
-    current['benchmark']['screening']['seeds'] = [999]
-    current['acceptance']['min_mean_gain'] = 100
-    result = runner.resume_candidate(directory, current)
-    assert result.parent == directory / 'resumes'
-    external.agent.assert_not_called()
-    assert read(result / 'decision.json')['outcome'] == 'INCONCLUSIVE'
-    assert all(p.read_bytes() == content for p, content in snapshot.items())
-    assert not (result / 'candidate.patch').exists()
-    assert not (result / 'workspace').exists()
-    metadata = read(result / 'resume.json')
-    assert metadata['patch_sha256'] == hashlib.sha256(PATCH.encode()).hexdigest()
-    assert metadata['parent_commit'] == 'c' * 40
-    assert metadata['base_commit'] == original['base_commit']
-    assert metadata['candidate_tree'] == 'd' * 40
-    assert metadata['original_experiment_id'] == directory.parent.name
-    assert metadata['candidate_id'] == directory.name
-    assert 'No module named pytest' in metadata['previous_failure']['diagnostics']['test-0.log']
-    assert metadata['codex_calls'] == 0
-    assert read(directory.parent / 'checkpoint.json')['calls'] == 2
-    assert metadata['config']['benchmark'] == current['benchmark']
-    assert metadata['config']['acceptance'] == current['acceptance']
-    assert metadata['config']['limits'] == original['limits']
-    assert metadata['config']['python'] == current['python']
-    assert metadata['deadline'] - metadata['started'] == original['limits']['deadline_seconds']
-    assert [call.args[-1] for call in external.benchmark.call_args_list] == [
-        'screening', 'screening', 'confirmation', 'confirmation']
-    assert read(result / 'confirmation/report.json')['comparison']['outcome'] == 'INCONCLUSIVE'
-    command = external.process.call_args.args[0]
-    assert command[0] == current['python'] and 'pytest.main' in command[2]
-    assert command[-2:] == ['-q', 'test/unit']
-    # A second explicit attempt writes a different directory, preserving the first.
-    again = runner.resume_candidate(directory, current)
-    assert again != result and read(result / 'decision.json')['outcome'] == 'INCONCLUSIVE'
 
 
 @pytest.mark.parametrize('diagnostic,returncode,status,outcome', [
@@ -149,45 +89,10 @@ def test_validation_failure_classification(candidate, external, diagnostic, retu
         Path(log).write_text(diagnostic)
         return {'status': status, 'returncode': returncode}
     external.process.side_effect = fail
-    result = runner.resume_candidate(directory, current)
-    assert read(result / 'decision.json')['outcome'] == outcome
+    validation = workspace_tools.validate(current, {'deadline': time.time() + 300}, directory, directory)
+    assert evaluate({}, {}, current['acceptance'], validation['status'])['outcome'] == outcome
     external.benchmark.assert_not_called()
     external.agent.assert_not_called()
-
-
-def test_patch_mismatch_never_runs_tests(candidate, external):
-    directory, current, _ = candidate
-    external.capture.return_value = PATCH.replace('+new', '+different')
-    result = runner.resume_candidate(directory, current)
-    assert 'differs from the original' in read(result / 'decision.json')['reason']
-    external.process.assert_not_called()
-    external.benchmark.assert_not_called()
-
-
-def test_invalid_scope_is_rejected(candidate, external):
-    directory, current, _ = candidate
-    external.capture.side_effect = ValueError('Forbidden change: README')
-    result = runner.resume_candidate(directory, current)
-    assert read(result / 'decision.json')['outcome'] == 'REJECT'
-    assert read(result / 'validation.json')['stage'] == 'patch_scope'
-    external.process.assert_not_called()
-
-
-@pytest.mark.parametrize('filename', ['hypothesis.json', 'candidate.patch', 'record.json'])
-def test_missing_artifacts_clear_error(candidate, external, filename):
-    directory, current, _ = candidate
-    (directory / filename).unlink()
-    with pytest.raises(ValueError, match='Invalid candidate artifacts'):
-        runner.resume_candidate(directory, current)
-    external.create.assert_not_called()
-
-
-def test_invalid_artifacts_clear_error(candidate, external):
-    directory, current, _ = candidate
-    (directory / 'hypothesis.json').write_text('not json')
-    with pytest.raises(ValueError, match='Invalid candidate artifacts'):
-        runner.resume_candidate(directory, current)
-    external.create.assert_not_called()
 
 
 def test_wrong_checkout_guard(monkeypatch, tmp_path):
@@ -209,50 +114,15 @@ def test_python_paths_preserve_venv_and_are_project_relative(tmp_path):
     assert '/venv/bin/python' in loaded['fedot_python']
 
 
-def test_interruption_is_inconclusive(candidate, external):
-    directory, current, _ = candidate
-    external.process.side_effect = KeyboardInterrupt
-    result = runner.resume_candidate(directory, current)
-    assert read(result / 'decision.json')['outcome'] == 'INCONCLUSIVE'
-    assert not (result / 'workspace').exists()
-    external.benchmark.assert_not_called()
-
-
-def test_benchmark_failure_and_confirmation_do_not_change_selection(candidate, external):
-    directory, current, _ = candidate
-    original = external.benchmark.side_effect
-    def fail_confirmation(*args):
-        if args[-1] == 'confirmation':
-            return {'status': 'infrastructure_error'}
-        return original(*args)
-    external.benchmark.side_effect = fail_confirmation
-    result = runner.resume_candidate(directory, current)
-    assert read(result / 'decision.json')['outcome'] == 'KEEP'
-    assert read(result / 'confirmation/report.json')['comparison']['outcome'] == 'INCONCLUSIVE'
-
-
-def test_screening_infrastructure_error_is_inconclusive(candidate, external):
-    directory, current, _ = candidate
-    external.benchmark.side_effect = None
-    external.benchmark.return_value = {'status': 'infrastructure_error'}
-    result = runner.resume_candidate(directory, current)
-    assert read(result / 'decision.json')['outcome'] == 'INCONCLUSIVE'
-
-
 def test_cli_authorization_and_existing_resume(candidate, monkeypatch):
     directory, current, _ = candidate
-    resume = Mock(return_value=directory / 'resumes/new')
     experiment = Mock(return_value=directory.parent)
-    monkeypatch.setattr(main, 'resume_candidate', resume)
     monkeypatch.setattr(main, 'experiment', experiment)
-    monkeypatch.setattr(main, 'load_config', lambda path: current)
-    monkeypatch.setattr(sys, 'argv', ['main.py', 'resume', '--candidate', str(directory)])
+    monkeypatch.setattr(main, 'load_config', Mock(side_effect=AssertionError('Use frozen checkpoint')))
+    monkeypatch.setattr(sys, 'argv', ['main.py', 'resume', '--run-dir', str(directory.parent)])
     with pytest.raises(SystemExit):
         main.main()
-    resume.assert_not_called()
-    monkeypatch.setattr(sys, 'argv', ['main.py', 'resume', '--candidate', str(directory), '--authorize'])
-    assert main.main() == 0
-    resume.assert_called_once_with(str(directory), current)
+    experiment.assert_not_called()
     monkeypatch.setattr(sys, 'argv', ['main.py', 'resume', '--run-dir', str(directory.parent), '--authorize'])
     assert main.main() == 0
     experiment.assert_called_once_with(run_dir=str(directory.parent))
@@ -261,9 +131,9 @@ def test_cli_authorization_and_existing_resume(candidate, monkeypatch):
 def test_decision_rules_unchanged(candidate):
     _, _, original = candidate
     rules = original['acceptance']
-    b = {'status': 'ok', 'conditions': {}, 'rows': [
-        {'task': 't', 'seed': 42, 'fold': i, 'metric': 'auc', 'score': 1.0}
-        for i in range(rules['min_pairs'])]}
+    b = {'status': 'ok', 'conditions': {'repetitions': 3}, 'rows': [
+        {'task': 't', 'seed': 42, 'fold': i, 'metric': 'auc', 'score': 1.0, 'repetition': rep}
+        for i in range(rules['min_pairs']) for rep in range(3)]}
     c = copy.deepcopy(b)
     assert evaluate(b, c, rules)['outcome'] == 'INCONCLUSIVE'
     for row in c['rows']:
@@ -360,13 +230,14 @@ def test_failed_tests_compared_with_original_base(candidate, external, candidate
         return {'status': 'failed' if outcome == 'failed' else 'ok',
                 'returncode': 1 if outcome == 'failed' else 0}
     external.process.side_effect = fake_validation
-    result = runner.resume_candidate(directory, current)
-    assert read(result / 'decision.json')['outcome'] == expected
+    result = directory
+    validation = workspace_tools.validate(current, {'deadline': time.time() + 300}, directory, result)
+    save(result / 'validation.json', validation)
+    assert evaluate({}, {}, current['acceptance'], validation['status'])['outcome'] == expected
     evidence = read(result / 'validation.json')['baseline_comparison']
     assert evidence['selected_tests'] == [node]
     assert evidence['base_commit'] == original['base_commit']
-    assert external.create.call_args_list[0].args[-1] == 'c' * 40  # Candidate parent.
-    assert external.create.call_args_list[1].args[-1] == original['base_commit']
+    assert external.create.call_args_list[0].args[-1] == original['base_commit']
     assert external.process.call_count == 2
     assert (result / 'test-0.log').read_text() == candidate_error
     if baseline_outcome == 'failed':
@@ -391,8 +262,10 @@ def test_mixed_dependencies_and_confirmed_regression(candidate, external):
         Path(log).with_suffix('.json').write_text(json.dumps(reports))
         return {'status': 'failed', 'returncode': 1}
     external.process.side_effect = fake
-    result = runner.resume_candidate(directory, current)
-    assert read(result / 'decision.json')['outcome'] == 'REJECT'
+    result = directory
+    validation = workspace_tools.validate(current, {'deadline': time.time() + 300}, directory, result)
+    save(result / 'validation.json', validation)
+    assert validation['status'] == 'invalid'
     comparison = read(result / 'validation.json')['baseline_comparison']
     assert comparison['regressions'] == ['test/unit/t.py::regression']
     assert comparison['pre_existing_failures'] == ['test/unit/t.py::optional']
@@ -509,89 +382,6 @@ def test_pytest_evidence_plugin_selects_only_failed_tests(tmp_path):
     assert '1 deselected' in log.read_text()
 
 
-def test_resume_patch_failure_records_git_stderr(candidate, external):
-    directory, current, _ = candidate
-    original_git = external.git.side_effect
-    def failed_apply(repo, *args):
-        if args[0] == 'apply':
-            raise RuntimeError('Git failed (1): git apply\nerror: fedot/change.py: patch does not apply')
-        return original_git(repo, *args)
-    external.git.side_effect = failed_apply
-    result = runner.resume_candidate(directory, current)
-    decision = read(result / 'decision.json')
-    assert decision['outcome'] == 'INCONCLUSIVE'
-    assert 'error: fedot/change.py: patch does not apply' in decision['reason']
-    assert (directory / 'candidate.patch').read_bytes() == PATCH.encode()
-    external.agent.assert_not_called()
-    external.process.assert_not_called()
-    assert not (result / 'workspace').exists()
-
-
-def test_current_validation_is_executed_and_recorded(candidate, external):
-    directory, current, original = candidate
-    before = {p: p.read_bytes() for p in directory.parent.rglob('*') if p.is_file()}
-    expression = 'not test_positive_window_size_in_fast_topo and not test_topological_node'
-    current['validation_commands'] = [['{python}', '-m', 'pytest', '-q', 'test/unit', '-k', expression]]
-    current['benchmark']['screening']['seeds'] = [999]
-    current['acceptance']['min_mean_gain'] = 100
-    result = runner.resume_candidate(directory, current)
-    metadata = read(result / 'resume.json')
-    expected = current['validation_commands']
-    assert metadata['original_config'] == original
-    assert metadata['original_config_sha256'] == read(directory.parent / 'checkpoint.json')['config_sha256']
-    assert metadata['original_validation_commands'] == original['validation_commands']
-    assert metadata['effective_validation_commands'] == expected
-    assert metadata['config']['validation_commands'] == expected
-    assert metadata['config']['benchmark'] == current['benchmark']
-    assert metadata['config']['acceptance'] == current['acceptance']
-    changes = metadata['config_overrides']
-    assert changes['validation_commands'] == {
-        'original': original['validation_commands'], 'resume': current['validation_commands']}
-    assert changes['benchmark']['resume'] == current['benchmark']
-    assert changes['acceptance']['resume'] == current['acceptance']
-    assert all(item['original'] != item['resume'] for item in changes.values())
-    assert metadata['validation_config_source'] == 'current_config'
-    effective_args = [part.format(python=current['python']) for part in expected[0]]
-    # Real validate() builds the invocation; only its external process is mocked.
-    command = external.process.call_args.args[0]
-    assert command[0] == effective_args[0]
-    assert command[3:] == effective_args[3:]
-    validation = read(result / 'validation.json')
-    assert validation['commands'][0]['configured_command'] == effective_args
-    assert '-k' in command
-    assert all(p.read_bytes() == content for p, content in before.items())
-    for call in external.benchmark.call_args_list:
-        assert call.args[0]['benchmark'] == current['benchmark']
-        assert call.args[0]['acceptance'] == current['acceptance']
-    external.agent.assert_not_called()
-
-
-def test_invalid_validation_override_fails_before_execution(candidate, external):
-    directory, current, _ = candidate
-    current['validation_commands'] = []
-    with pytest.raises(ValueError, match='Validation commands'):
-        runner.resume_candidate(directory, current)
-    assert not (directory / 'resumes').exists()
-    external.create.assert_not_called()
-    external.agent.assert_not_called()
-
-
-@pytest.mark.parametrize('flag', ['--override-validation', '--override-benchmark'])
-def test_cli_override_flags_are_not_supported(candidate, monkeypatch, flag):
-    directory, current, _ = candidate
-    resume = Mock(return_value=directory / 'resumes/new')
-    experiment = Mock()
-    monkeypatch.setattr(main, 'resume_candidate', resume)
-    monkeypatch.setattr(main, 'experiment', experiment)
-    monkeypatch.setattr(main, 'load_config', lambda path: current)
-    monkeypatch.setattr(sys, 'argv', ['main.py', 'resume', '--candidate', str(directory),
-                                     flag, '--authorize'])
-    with pytest.raises(SystemExit):
-        main.main()
-    resume.assert_not_called()
-    experiment.assert_not_called()
-
-
 @pytest.fixture
 def staged_workspace(tmp_path):
     repo = tmp_path / 'repo'
@@ -610,7 +400,6 @@ def staged_workspace(tmp_path):
     hypothesis = {'title': 'Change', 'description': 'Change FEDOT', 'target_files': ['fedot/change.py'],
                   'expected_improvement': 'Less work', 'validation_plan': 'Configured tests'}
     config = configuration.load_config(configuration.ROOT / 'tests/fixtures/legacy.yaml')
-    config['benchmark'].pop('repetitions', None)  # Historical configuration default.
     config.update(fedot_repo=str(repo), base_commit=base, experiments_dir=str(tmp_path / 'experiments'))
     artifact = tmp_path / 'original-run' / 'iteration-001-candidate-01'
     artifact.mkdir(parents=True)
@@ -673,47 +462,11 @@ def test_developer_catboost_output_is_still_forbidden(staged_workspace):
 
 def mocked_benchmark(c, state, workspace, artifact, phase):
     (workspace / 'catboost_info/benchmark.json').write_text('{}')
-    score = 1.02 if artifact.name in ('candidate', 'final') else 1.0
+    score = 1.02 if any(p.name in ('candidate', 'final') for p in (artifact, artifact.parent)) else 1.0
     return {'status': 'ok', 'conditions': dict(c['benchmark'][phase], **{k: c['benchmark'][k] for k in ('max_runtime_seconds', 'cores', 'max_mem_size_mb')}), 'rows': [
         {'task': d['name'], 'seed': seed, 'fold': fold, 'metric': d['metric'], 'score': score}
         for d in c['benchmark'][phase]['datasets'] for seed in c['benchmark'][phase]['seeds']
         for fold in c['benchmark'][phase]['folds']]}
-
-
-def test_resume_passes_to_amlb_with_catboost_outputs_and_current_filter(staged_workspace, monkeypatch):
-    s = staged_workspace
-    original = copy.deepcopy(s.config)
-    original['validation_commands'] = [['{python}', '-m', 'pytest', '-q', 'test/unit']]
-    save(s.artifact.parent / 'checkpoint.json', {
-        'config': original, 'config_sha256': hashlib.sha256(json.dumps(original, sort_keys=True).encode()).hexdigest(),
-        'deadline': 1, 'calls': 2})
-    save(s.artifact / 'hypothesis.json', s.hypothesis)
-    save(s.artifact / 'record.json', {'candidate': s.artifact.name, 'parent': s.base,
-                                     'hypothesis': s.hypothesis, 'decision': {'outcome': 'INCONCLUSIVE'}})
-    snapshot = {p: p.read_bytes() for p in s.artifact.parent.rglob('*') if p.is_file()}
-    expression = 'not test_positive_window_size_in_fast_topo and not test_topological_node'
-    s.config['validation_commands'] = [['{python}', '-m', 'pytest', '-q', 'test/unit', '-k', expression]]
-    def fake_validation(command, cwd, timeout, log, **kwargs):
-        assert command[-2:] == ['-k', expression]
-        (Path(cwd) / 'catboost_info/catboost_training.json').write_text('{}')
-        return {'status': 'ok', 'returncode': 0}
-    process = Mock(side_effect=fake_validation)
-    benchmark = Mock(side_effect=mocked_benchmark)
-    agent = Mock(side_effect=AssertionError('Codex must never run'))
-    monkeypatch.setattr(workspace_tools, 'process', process)
-    monkeypatch.setattr(benchmarks, 'process', process)
-    monkeypatch.setattr(benchmarks, 'benchmark', benchmark)
-    monkeypatch.setattr(runner, 'Agent', agent)
-    result = runner.resume_candidate(s.artifact, s.config)
-    assert read(result / 'decision.json')['outcome'] == 'KEEP'
-    assert benchmark.call_count == 4
-    assert (result / 'generated/validation/catboost_info/catboost_training.json').is_file()
-    assert all(p.read_bytes() == contents for p, contents in snapshot.items())
-    metadata = read(result / 'resume.json')
-    assert metadata['original_validation_commands'] == original['validation_commands']
-    assert metadata['effective_validation_commands'] == s.config['validation_commands']
-    assert 'validation_commands' in metadata['config_overrides']
-    agent.assert_not_called()
 
 
 @pytest.mark.parametrize('strategy', ['independent', 'recursive'])
@@ -737,6 +490,12 @@ def test_normal_run_executes_configured_filter_and_commits_no_generated_output(s
     monkeypatch.setattr(workspace_tools, 'process', process)
     monkeypatch.setattr(benchmarks, 'process', process)
     monkeypatch.setattr(benchmarks, 'benchmark', Mock(side_effect=mocked_benchmark))
+    monkeypatch.setattr(benchmarks, 'require_calibrations', lambda c: None)
+    monkeypatch.setattr(benchmarks, 'phase_calibration', lambda c, phase: {
+        'conditions': benchmarks.benchmark_conditions(c, phase),
+        'units': [dict(task=d['name'], seed=seed, fold=fold, metric=d['metric'], noise=0)
+                  for d in c['benchmark'][phase]['datasets']
+                  for seed in c['benchmark'][phase]['seeds'] for fold in c['benchmark'][phase]['folds']]})
     run = runner.experiment(s.config, strategy)
     assert process.call_count == 1
     state = read(run / 'checkpoint.json')
@@ -881,68 +640,6 @@ def test_child_bootstrap_selects_source_despite_conflicting_parent_pythonpath(ca
         assert read(result_file)['models_count'] == 0
 
 
-def test_candidate_uses_all_current_evaluation_settings(candidate, external):
-    directory, current, original = candidate
-    snapshot = {p: p.read_bytes() for p in directory.parent.rglob('*') if p.is_file()}
-    current['benchmark'].update(max_runtime_seconds=120, cores=1, max_mem_size_mb=2048)
-    current['benchmark']['screening'] = {
-        'datasets': [{'name': 'updated', 'openml_task_id': 123, 'metric': 'auc'}],
-        'seeds': [101, 102], 'folds': [2, 3]}
-    current['benchmark']['confirmation'] = {
-        'datasets': [{'name': 'holdout', 'openml_task_id': 234, 'metric': 'auc'}],
-        'seeds': [101], 'folds': [0]}
-    current['acceptance'].update(min_pairs=2, min_mean_gain=0.05)
-    current['limits'].update(test_timeout=7, benchmark_timeout=13, deadline_seconds=50,
-                             codex_calls=999, iterations=999)
-    current['validation_commands'][0] += ['-k', 'not optional']
-    original_benchmark = external.benchmark.side_effect
-    def execute(c, state, workspace, artifact, phase):
-        assert c['benchmark'] == current['benchmark']
-        assert c['acceptance'] == current['acceptance']
-        assert c['limits']['benchmark_timeout'] == 13
-        result = original_benchmark(c, state, workspace, artifact, phase)
-        result['conditions'] = dict(c['benchmark'][phase], **{key: c['benchmark'][key]
-            for key in ('max_runtime_seconds', 'cores', 'max_mem_size_mb')})
-        result['executions'] = [{'status': 'ok', 'command': ['fake-benchmark', phase]}]
-        return result
-    external.benchmark.side_effect = execute
-    result = runner.resume_candidate(directory, current)
-    metadata = read(result / 'resume.json')
-    assert metadata['original_config'] == original
-    assert metadata['config'] == metadata['effective_config']
-    assert metadata['effective_config_sha256'] == hashlib.sha256(
-        json.dumps(metadata['effective_config'], sort_keys=True).encode()).hexdigest()
-    assert metadata['original_config_sha256'] != metadata['effective_config_sha256']
-    assert metadata['deadline'] - metadata['started'] == 50
-    assert 0 < external.process.call_args.args[2] <= 7
-    assert metadata['config']['limits']['codex_calls'] == original['limits']['codex_calls']
-    assert metadata['config']['limits']['iterations'] == original['limits']['iterations']
-    assert metadata['config']['base_commit'] == original['base_commit']
-    assert metadata['parent_commit'] == 'c' * 40
-    assert metadata['patch_sha256'] == hashlib.sha256(PATCH.encode()).hexdigest()
-    assert metadata['decision']['outcome'] == 'INCONCLUSIVE'  # 2% gain is below the NEW 5% threshold.
-    assert read(result / 'baseline.json')['conditions'] == read(result / 'candidate.json')['conditions']
-    assert metadata['benchmark_conditions']['baseline']['conditions']['seeds'] == [101, 102]
-    assert metadata['benchmark_conditions']['candidate']['executions'][0]['status'] == 'ok'
-    assert read(result / 'confirmation/report.json')['baseline']['conditions'] == read(result / 'confirmation/report.json')['final']['conditions']
-    assert {'benchmark', 'validation_commands', 'acceptance', 'limits'} <= metadata['config_overrides'].keys()
-    assert all(path.read_bytes() == contents for path, contents in snapshot.items())
-    external.agent.assert_not_called()
-
-
-@pytest.mark.parametrize('key,value', [
-    ('fedot_repo', '/other/FEDOT'), ('base_commit', 'b' * 40),
-    ('permitted_paths', ['fedot/core/']), ('permitted_paths', ['fedot/', 'test/'])])
-def test_candidate_rejects_source_or_scope_changes(candidate, external, key, value):
-    directory, current, _ = candidate
-    current[key] = value
-    with pytest.raises(ValueError, match='incompatible'):
-        runner.resume_candidate(directory, current)
-    assert not (directory / 'resumes').exists()
-    external.create.assert_not_called()
-    external.agent.assert_not_called()
-
-
 def test_interrupted_run_uses_only_checkpoint_configuration(candidate, external, monkeypatch):
     directory, current, original = candidate
     original['limits'].update(iterations=1, candidates_per_iteration=1)
@@ -971,7 +668,7 @@ def test_interrupted_run_uses_only_checkpoint_configuration(candidate, external,
     saved = read(directory.parent / 'checkpoint.json')
     assert saved['config'] == original
     assert saved['config_sha256'] == fingerprint
-    assert len(external.benchmark.call_args_list) == 2
+    assert len(external.benchmark.call_args_list) == 6
     assert read(directory.parent / 'confirmation/report.json') == {
         'status': 'skipped', 'reason': 'NO_ACCEPTED_CANDIDATE'}
     for call in external.benchmark.call_args_list:
@@ -980,50 +677,86 @@ def test_interrupted_run_uses_only_checkpoint_configuration(candidate, external,
     loader.assert_not_called()
 
 
-def test_resume_repetitions_noise_mode_preserves_original(candidate, external):
-    directory, current, original = candidate
-    snapshot = {p: p.read_bytes() for p in directory.parent.rglob('*') if p.is_file()}
-    current['benchmark']['repetitions'] = 3
-    current['acceptance'].update(mode='noise_aware', noise_multiplier=2,
-        metrics={'auc': {'scale': 1, 'max_regression': .1},
-                 'logloss': {'scale': 1, 'max_regression': .1}})
-    result = runner.resume_candidate(directory, current)
-    assert read(result / 'decision.json')['outcome'] == 'KEEP'
-    assert external.benchmark.call_count == 12
-    external.agent.assert_not_called()
-    assert all(p.read_bytes() == content for p, content in snapshot.items())
-    metadata = read(result / 'resume.json')
-    assert metadata['effective_config']['acceptance']['mode'] == 'noise_aware'
-    assert metadata['effective_config']['benchmark']['repetitions'] == 3
-    assert metadata['effective_config_sha256'] == hashlib.sha256(
-        json.dumps(metadata['effective_config'], sort_keys=True).encode()).hexdigest()
-    for name in ('baseline', 'candidate'):
-        report = read(result / (name + '.json'))
-        assert len(report['rows']) == 18
-        assert len(report['aggregates']) == 6
-        assert len({r['artifact'] for r in report['repetitions']}) == 3
-    assert metadata['parent_commit'] == 'c' * 40
-    assert metadata['patch_sha256'] == hashlib.sha256(PATCH.encode()).hexdigest()
 
 
-def test_resume_records_failed_job_diagnostics_without_rewriting_original(candidate, external):
-    directory, current, original = candidate
-    snapshot = {p: p.read_bytes() for p in directory.parent.rglob('*') if p.is_file()}
-    successful = external.benchmark.side_effect
-    def partial(c, state, workspace, artifact, phase):
-        result = successful(c, state, workspace, artifact, phase)
-        if 'candidate' in artifact.parts:
-            row = result['rows'].pop(0)
-            result.update(status='incomplete', failures=[benchmarks.benchmark_failure(
-                'model_evaluation_failure', 'reported_job_error', 'NoResultError: observed model error',
-                task=row['task'], seed=row['seed'], fold=row['fold'], metric=row['metric'])])
-        return result
-    external.benchmark.side_effect = partial
-    result = runner.resume_candidate(directory, current)
-    decision = read(result/'decision.json')
+@pytest.mark.parametrize('problem', ['legacy', 'hard', 'optional_calibration', 'scalar_calibration',
+                                     'missing_repetitions', 'tampered_hash'])
+def test_unsupported_or_tampered_checkpoint_fails_before_execution(tmp_path, monkeypatch, problem):
+    c = configuration.load_config(configuration.ROOT / 'configs/research.yaml')
+    if problem == 'legacy':
+        c['acceptance']['mode'] = 'legacy'
+    elif problem == 'hard':
+        c['acceptance']['regression_safety'] = 'hard'
+    elif problem == 'optional_calibration':
+        c['acceptance']['require_calibration'] = False
+    elif problem == 'scalar_calibration':
+        c['acceptance']['calibration'] = '/old/calibration.json'
+    elif problem == 'missing_repetitions':
+        c['benchmark'].pop('repetitions')
+    state = {'config': c, 'config_sha256': hashlib.sha256(
+        json.dumps(c, sort_keys=True).encode()).hexdigest(), 'phase': 'screening'}
+    if problem == 'tampered_hash':
+        state['config_sha256'] = '0' * 64
+    save(tmp_path / 'checkpoint.json', state)
+    before = (tmp_path / 'checkpoint.json').read_bytes()
+    forbidden = Mock(side_effect=AssertionError('No execution before checkpoint validation'))
+    monkeypatch.setattr(runner, 'Agent', forbidden)
+    monkeypatch.setattr(benchmarks, 'paired_benchmark', forbidden)
+    monkeypatch.setattr(workspace_tools, 'create_worktree', forbidden)
+    with pytest.raises(ValueError, match='Unsupported|calibration paths|repetitions|Checkpoint config changed'):
+        runner.experiment(run_dir=tmp_path)
+    assert (tmp_path / 'checkpoint.json').read_bytes() == before
+    forbidden.assert_not_called()
+
+
+@pytest.mark.parametrize('reserved', [False, True])
+def test_campaign_recovery_preserves_budget_and_terminal_confirmation(tmp_path, monkeypatch, reserved):
+    c = configuration.load_config(configuration.ROOT / 'configs/research.yaml')
+    state = {'config': c, 'config_sha256': hashlib.sha256(json.dumps(c, sort_keys=True).encode()).hexdigest(),
+             'phase': 'confirmation' if reserved else 'screening', 'confirmation_reserved': reserved,
+             'calls': 10, 'slot': 5, 'deadline': time.time() - 1, 'started': 0,
+             'history': [], 'active': None if reserved else 'iteration-005-candidate-01',
+             'current_commit': 'b' * 40}
+    if state['active']:
+        (tmp_path / state['active']).mkdir()
+    save(tmp_path / 'checkpoint.json', state)
+    monkeypatch.setattr(benchmarks, 'require_calibrations', lambda c: None)
+    forbidden = Mock(side_effect=AssertionError('Do not replay research or run real benchmarks'))
+    monkeypatch.setattr(runner, 'Agent', forbidden)
+    monkeypatch.setattr(benchmarks, 'paired_benchmark', forbidden)
+    confirmation = Mock(side_effect=lambda c, state, path, commit:
+                        save(path / 'report.json', {'comparison': {'outcome': 'INCONCLUSIVE'}}))
+    monkeypatch.setattr(runner, 'confirmation', confirmation)
+    runner.experiment(run_dir=tmp_path)
+    recovered = read(tmp_path / 'checkpoint.json')
+    assert recovered['config'] == c and recovered['config_sha256'] == state['config_sha256']
+    assert (recovered['calls'], recovered['slot'], recovered['deadline']) == (10, 5, state['deadline'])
+    assert recovered['phase'] == 'complete' and recovered['active'] is None
+    assert read(tmp_path / 'summary.json')['final_commit'] == 'b' * 40
+    assert confirmation.call_count == (0 if reserved else 1)
+    if reserved:
+        assert read(tmp_path / 'confirmation/report.json')['comparison']['reason'] == 'Confirmation interrupted; not replayed.'
+    else:
+        assert recovered['history'][-1]['decision']['outcome'] == 'INCONCLUSIVE'
+        assert confirmation.call_args.args[-1] == 'b' * 40
+    # Completing recovery a second time cannot repeat terminal confirmation.
+    runner.experiment(run_dir=tmp_path)
+    assert confirmation.call_count == (0 if reserved else 1)
+    forbidden.assert_not_called()
+
+
+@pytest.mark.parametrize('phase', ['validation', 'screening'])
+def test_screening_source_change_never_accepts(staged_workspace, monkeypatch, phase):
+    s = staged_workspace
+    monkeypatch.setattr(workspace_tools, 'validate', Mock(return_value={'status': 'ok'}))
+    checks = Mock(side_effect=['changed'] if phase == 'validation' else [s.patch, 'changed'])
+    monkeypatch.setattr(workspace_tools, 'evaluated_patch', checks)
+    paired = Mock(return_value=({}, {}))
+    monkeypatch.setattr(benchmarks, 'paired_benchmark', paired)
+    decision = runner.screen_candidate(s.config, {'deadline': time.time() + 300}, s.workspace,
+                                       s.base, s.artifact, s.hypothesis, s.patch)
     assert decision['outcome'] == 'INCONCLUSIVE'
-    failures = decision['diagnostics']['failures']
-    assert any(f['kind'] == 'model_evaluation_failure' and f['arm'] == 'candidate' for f in failures)
-    assert read(result/'resume.json')['codex_calls'] == 0
-    external.agent.assert_not_called()
-    assert all(p.read_bytes() == content for p, content in snapshot.items())
+    assert 'Source changed' in decision['reason']
+    assert paired.call_count == (0 if phase == 'validation' else 1)
+    assert (s.artifact / 'candidate.patch').read_text() == s.patch
+    assert not (s.artifact / 'baseline-workspace').exists()

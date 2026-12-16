@@ -1,6 +1,5 @@
 """Stabilization coverage: all benchmark/agent executions are mocked."""
 import copy
-import hashlib
 import json
 import shutil
 from unittest.mock import Mock
@@ -22,16 +21,16 @@ def sample(values, metric='auc', repetitions=None):
 
 def policy(metric='auc'):
     # Explicit study policy, not defaults inferred from KC2.
-    return dict(mode='noise_aware', min_pairs=1, min_mean_gain=0.001,
-                max_pair_regression=0.01, noise_multiplier=2,
+    return dict(min_pairs=1, min_mean_gain=0.001,
+                noise_multiplier=2,
                 metrics={metric: {'scale': 1, 'max_regression': 0.1}})
 
 
 @pytest.mark.parametrize('metric,base,change,outcome', [
-    ('auc', .8, .04, 'KEEP'), ('auc', .8, -.04, 'REJECT'),
+    ('auc', .8, .04, 'KEEP'), ('auc', .8, -.04, 'INCONCLUSIVE'),
     ('auc', .8, .001, 'INCONCLUSIVE'), ('auc', .8, -.001, 'INCONCLUSIVE'),
     ('auc', 0., .0001, 'INCONCLUSIVE'), ('auc', 0., .04, 'KEEP'),
-    ('neg_logloss', -.5, .04, 'KEEP'), ('neg_logloss', -.5, -.04, 'REJECT'),
+    ('neg_logloss', -.5, .04, 'KEEP'), ('neg_logloss', -.5, -.04, 'INCONCLUSIVE'),
     ('neg_logloss', -1e-20, -.001, 'INCONCLUSIVE')])
 def test_noise_decisions(metric, base, change, outcome):
     b = sample([base-.005, base, base+.005], metric)
@@ -42,10 +41,10 @@ def test_noise_decisions(metric, base, change, outcome):
     assert len(result['units']) == 1
 
 
-def test_safety_limit_overrides_noise():
+def test_uncertain_safety_remains_inconclusive():
     b = sample([.1, .8, 1.5])
     c = sample([-.1, .6, 1.3])
-    assert evaluate(b, c, policy())['outcome'] == 'REJECT'
+    assert evaluate(b, c, policy())['outcome'] == 'INCONCLUSIVE'
 
 
 def test_repetitions_aggregate_without_increasing_pair_count():
@@ -79,15 +78,8 @@ def test_incomplete_observations_never_select(kind):
     assert evaluate(a, b, policy())['outcome'] == 'INCONCLUSIVE'
 
 
-def test_single_repetition_defaults_to_legacy():
-    a, b = sample([.8]), sample([.81])
-    for result in (a, b):
-        result['conditions'].pop('repetitions')
-        result['rows'][0].pop('repetition')
-    rules = dict(min_pairs=1, min_mean_gain=.001, max_pair_regression=.01)
-    assert evaluate(a, b, rules)['outcome'] == 'KEEP'
-    assert aggregate(a)['rows'][0]['stddev'] == 0
-    assert evaluate(a, b, policy())['outcome'] == 'INCONCLUSIVE'
+def test_single_repetition_is_inconclusive():
+    assert evaluate(sample([.8]), sample([.81]), policy())['outcome'] == 'INCONCLUSIVE'
 
 
 def config():
@@ -103,7 +95,7 @@ def mocked_result(c, phase, value):
 
 
 @pytest.mark.parametrize('phase', ['screening', 'confirmation'])
-@pytest.mark.parametrize('count', [1, 3])
+@pytest.mark.parametrize('count', [2, 3])
 def test_pair_order_directories_and_matching(tmp_path, monkeypatch, phase, count):
     c = config()
     c['benchmark']['repetitions'] = count
@@ -113,8 +105,7 @@ def test_pair_order_directories_and_matching(tmp_path, monkeypatch, phase, count
         return mocked_result(c, phase, .8 if workspace == 'base' else .9)
     monkeypatch.setattr(benchmarks, 'benchmark', run)
     a, b = benchmarks.paired_benchmark(c, {}, ['base', 'candidate'], tmp_path, ['baseline', 'candidate'], phase)
-    assert [w for w, _ in calls] == (['base', 'candidate'] if count == 1 else
-                                     ['base', 'candidate', 'candidate', 'base', 'base', 'candidate'])
+    assert [w for w, _ in calls] == ['base', 'candidate', 'candidate', 'base', 'base', 'candidate'][:2 * count]
     assert len({p for _, p in calls}) == 2 * count
     assert all((p / 'observation.json').exists() for _, p in calls)
     for result in (a, b):
@@ -154,7 +145,7 @@ def test_calibration_compatibility(tmp_path, monkeypatch, change):
                        conditions=a['conditions'], units=[dict(task='data', seed=42, fold=0, metric='auc', noise=.02)])
     path = tmp_path / 'calibration.json'
     save(path, calibration)
-    c['acceptance']['calibration'] = str(path)
+    c['acceptance']['calibration'] = {'screening': str(path), 'confirmation': str(path)}
     if change == 'repetitions': c['benchmark']['repetitions'] = 4
     if change == 'budget': c['benchmark']['cores'] = 3
     if change == 'metric': c['benchmark']['screening']['datasets'][0]['metric'] = 'logloss'
@@ -185,7 +176,7 @@ def test_reproducibility_repetitions_and_calibration(tmp_path, monkeypatch):
     agent.assert_not_called()
 
 
-@pytest.mark.parametrize('value', [0, -1, 1.5, True])
+@pytest.mark.parametrize('value', [0, 1, -1, 1.5, True])
 def test_invalid_repetition_config(value):
     c = config()
     c['benchmark']['repetitions'] = value
@@ -216,7 +207,7 @@ def test_invalid_calibration_is_inconclusive(tmp_path, monkeypatch, kind):
     if kind == 'wrong_metric': unit['metric'] = 'neg_logloss'
     if kind == 'wrong_conditions': calibration['conditions']['folds'] = [1]
     if kind != 'missing': save(path, calibration)
-    c['acceptance']['calibration'] = str(path)
+    c['acceptance']['calibration'] = {'screening': str(path), 'confirmation': str(path)}
     assert benchmarks.evaluate_benchmarks(c, a, b, 'screening')['outcome'] == 'INCONCLUSIVE'
 
 
@@ -252,3 +243,25 @@ def test_partial_evidence_survives_benchmark_exception(tmp_path, monkeypatch):
 def test_amlb_metric_aliases(configured, reported):
     a, b = sample([-.5, -.5, -.5], reported), sample([-.4, -.4, -.4], reported)
     assert evaluate(a, b, policy(configured))['outcome'] == 'KEEP'
+
+
+@pytest.mark.parametrize('offset,spread_a,spread_b', [(.01, .02, .03), (.2, .001, .002)])
+def test_preparation_calibration_noise_formula(tmp_path, monkeypatch, offset, spread_a, spread_b):
+    c = config()
+    c['experiments_dir'] = str(tmp_path)
+    monkeypatch.setattr(workspace_tools, 'git', Mock(return_value='a' * 40))
+    monkeypatch.setattr(workspace_tools, 'create_worktree', lambda repo, path, commit: path.mkdir())
+    monkeypatch.setattr(workspace_tools, 'remove_worktree', lambda repo, path: shutil.rmtree(path))
+    monkeypatch.setattr(runner, 'Agent', Mock(side_effect=AssertionError('No model calls')))
+    def run(c, state, workspace, artifact, phase):
+        rep = int(artifact.name.removeprefix('repetition-'))
+        arm_b = workspace.name == 'run-b-workspace'
+        value = .5 + (offset if arm_b else 0) + (rep - 1) * (spread_b if arm_b else spread_a)
+        return mocked_result(c, phase, value)
+    monkeypatch.setattr(benchmarks, 'benchmark', run)
+    artifact = benchmarks.reproducibility(c, phase='screening')
+    calibration = read(artifact / 'calibration.json')
+    assert len(calibration['units']) == 6
+    assert all(unit['noise'] == pytest.approx(max(abs(offset), (spread_a**2 + spread_b**2)**.5))
+               for unit in calibration['units'])
+    runner.Agent.assert_not_called()

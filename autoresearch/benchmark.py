@@ -23,8 +23,10 @@ def benchmark_conditions(c, phase, *, repetitions=True):
     settings = c['benchmark']
     conditions = {**settings[phase], **{k: settings[k] for k in
                   ('max_runtime_seconds', 'cores', 'max_mem_size_mb')}}
+
     if repetitions:
-        conditions['repetitions'] = settings.get('repetitions', 1)
+        conditions['repetitions'] = settings['repetitions']
+
     return conditions
 
 
@@ -51,6 +53,7 @@ print(json.dumps(dict(version=__version__, constraint_fields=[f.name for f in fi
                      workspace_tools.remaining(state, c['limits']['benchmark_timeout']), artifact / 'preflight.log',
                      env=dict(os.environ, PYTHONPATH=c['amlb_repo'], PYTHONNOUSERSITE='1'))
     save(artifact / 'preflight.json', result)
+
     return result
 
 
@@ -59,6 +62,7 @@ def prepare_fedot_adapter(c, workspace, artifact):
     amlb = Path(c['amlb_repo'])
     official = amlb / 'frameworks/FEDOT'
     bootstraps = {}
+
     for script in ('exec.py', 'exec_ts.py'):
         bootstrap = artifact / ('fedot-' + script)
         bootstrap.write_text(f'import sys\nsys.path.insert(0, {str(workspace)!r})\n' + workspace_tools.source_guard(workspace) + f'''
@@ -83,6 +87,7 @@ else:
     runpy.run_path({str(official / script)!r}, run_name='__main__')
 ''')
         bootstraps[script] = str(bootstrap)
+
     launcher = artifact / 'amlb-launcher.py'
     launcher.write_text(f'''
 from pathlib import Path
@@ -109,6 +114,7 @@ if __name__ == '__main__':
     sys.argv[0] = {str(amlb / 'runbenchmark.py')!r}
     runpy.run_path(sys.argv[0], run_name='__main__')
 ''')
+
     return launcher
 
 
@@ -146,11 +152,13 @@ print('Official FEDOT adapter, real run_in_venv environment and child import pre
                      workspace_tools.remaining(state, c['limits']['benchmark_timeout']), artifact / 'fedot-preflight.log',
                      env=dict(os.environ, PYTHONPATH=c['amlb_repo'], PYTHONNOUSERSITE='1'))
     save(artifact / 'fedot-preflight.json', result)
+
     return result
 
 
 def benchmark_failure(kind, code, error, **details):
     """Observation/arm attribution is recorded; causal patch attribution is not inferred."""
+
     return {'kind': kind, 'code': code, 'error': str(error), 'task': None, 'seed': None,
             'fold': None, 'metric': None, 'arm': None, 'repetition': None,
             'attribution': 'unestablished', **details}
@@ -164,11 +172,13 @@ def parse_scoreboard(path, conditions, seed, *, arm=None, repetition=None, execu
 
     def problem(kind, code, error, row=None, line=None, **details):
         identity = {k: row.get(k) for k in ('task', 'seed', 'fold', 'metric')} if row else {'seed': seed}
+
         for key in ('seed', 'fold'):
             try:
                 identity[key] = int(identity[key])
             except (KeyError, ValueError, TypeError):
                 pass
+
         failures.append(benchmark_failure(kind, code, error, **{
             **identity, 'arm': arm, 'repetition': repetition, 'csv': str(path), 'line': line,
             'raw_row': row, 'execution': execution, 'attribution': 'unestablished', **details}))
@@ -227,9 +237,11 @@ def parse_scoreboard(path, conditions, seed, *, arm=None, repetition=None, execu
         problem('infrastructure_failure', 'scoreboard_io', error)
     except (csv.Error, UnicodeError) as error:
         problem('malformed_benchmark_output', 'csv_syntax', error)
+
     for task, actual_seed, fold in sorted(expected - seen):
         problem('missing_evaluation_units', 'missing_unit', 'No CSV row for scheduled evaluation unit',
                 task=task, seed=actual_seed, fold=fold, metric=metrics[task])
+
     return rows, failures
 
 
@@ -254,14 +266,18 @@ def benchmark(c, state, workspace, artifact, phase):
                 for fold in conditions['folds']:
                     fail('missing_evaluation_units', 'not_collected', 'Scheduled unit not collected after execution stopped',
                          task=dataset['name'], seed=seed, fold=fold, metric=dataset['metric'])
+
         save(artifact / 'results.json', result)
+
         return result
 
     if time.time() >= state['deadline']:
         fail('execution_timeout', 'deadline_exceeded', 'Overall experiment deadline reached before benchmark')
         return finish()
+
     amlb = Path(c['amlb_repo'])
     launcher = prepare_fedot_adapter(c, workspace, artifact)
+
     user = artifact / 'user'
     user.mkdir()
     constraints = dict(folds=max(conditions['folds']) + 1,
@@ -269,38 +285,49 @@ def benchmark(c, state, workspace, artifact, phase):
     (user / 'constraints.yaml').write_text(yaml.safe_dump({'minimal': constraints}))
     (user / 'config.yaml').write_text(yaml.safe_dump({
         'benchmarks': {'constraints_file': str(user / 'constraints.yaml')}}))
+
     tasks = [{**dataset, **constraints, 'max_mem_size_mb': settings['max_mem_size_mb']}
              for dataset in conditions['datasets']]
+
     taskfile = artifact / 'tasks.yaml'
     taskfile.write_text(yaml.safe_dump(tasks))
+
     try:
         preflight = constraint_preflight(c, state, user, taskfile, artifact)
     except TimeoutError as error:
         fail('execution_timeout', 'deadline_exceeded', error)
         return finish()
+
     result['preflight'] = preflight
+
     if preflight['status'] != 'ok':
         result['error'] = 'AMLB configuration preflight failed; no benchmark jobs launched.'
         fail('execution_timeout' if preflight['status'] == 'timeout' else 'infrastructure_failure',
              'configuration_preflight', result['error'], execution=preflight)
         return finish()
+
     try:
         source_check = fedot_adapter_preflight(c, state, workspace, artifact, launcher)
     except TimeoutError as error:
         fail('execution_timeout', 'deadline_exceeded', error)
         return finish()
+
     result['source_preflight'] = source_check
+
     if source_check['status'] != 'ok':
         result['error'] = 'Official FEDOT adapter/source preflight failed; no training launched.'
         fail('execution_timeout' if source_check['status'] == 'timeout' else 'infrastructure_failure',
              'adapter_preflight', result['error'], execution=source_check)
         return finish()
+
     result['status'] = 'ok'
+
     for seed in conditions['seeds']:
         if time.time() >= state['deadline']:
             result['status'] = 'incomplete'
             fail('execution_timeout', 'deadline_exceeded', 'Overall experiment deadline reached', seed=seed)
             break
+
         output = artifact / f'seed-{seed}'
         command = [c['amlb_python'], str(launcher), 'FEDOT',
                    str(taskfile), 'minimal', '-m', 'local', '-s', 'skip', '-p', '1',
@@ -309,8 +336,10 @@ def benchmark(c, state, workspace, artifact, phase):
         env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(artifact), str(amlb)]),
                    PYTHONNOUSERSITE='1', OMP_NUM_THREADS=str(settings['cores']),
                    OPENBLAS_NUM_THREADS=str(settings['cores']), MKL_NUM_THREADS=str(settings['cores']))
+
         import_log = artifact / 'fedot-imports.jsonl'
         prior_imports = len(import_log.read_text().splitlines()) if import_log.exists() else 0
+
         try:
             timeout = workspace_tools.remaining(state, c['limits']['benchmark_timeout'])
         except TimeoutError as error:
@@ -323,6 +352,7 @@ def benchmark(c, state, workspace, artifact, phase):
         save(artifact / 'results.json', result)
         # Persisting command evidence can consume the last part of the deadline.
         timeout = min(timeout, state['deadline'] - time.time())
+
         if timeout <= 0:
             execution['status'] = 'not_run'
             result['status'] = 'incomplete'
@@ -331,6 +361,7 @@ def benchmark(c, state, workspace, artifact, phase):
             break
         execution.update(process(command, amlb, timeout, artifact / f'amlb-{seed}.log', env=env))
         save(artifact / 'results.json', result)
+
         if execution['status'] != 'ok':
             result['status'] = 'infrastructure_error'
             fail('execution_timeout' if execution['status'] == 'timeout' else 'infrastructure_failure',
@@ -339,6 +370,7 @@ def benchmark(c, state, workspace, artifact, phase):
             # A cleaned-up timeout may have partial scores. Never trust them without source evidence.
             if not import_log.exists():
                 break
+
         try:
             evidence = [json.loads(line) for line in import_log.read_text().splitlines()[prior_imports:]]
             if not evidence or any(r['preflight'] or r['workspace'] != str(workspace)
@@ -358,25 +390,30 @@ def benchmark(c, state, workspace, artifact, phase):
         result['failures'].extend(failures)
         if failures and result['status'] == 'ok':
             result['status'] = 'incomplete'
+
         if failures:
             result.setdefault('error', failures[0]['error'])
         save(artifact / 'results.json', result)
+
         if execution['status'] != 'ok':
             break
+
     return finish()
 
 
 def paired_benchmark(c, state, workspaces, artifact, labels, phase):
     """Interleave arms, preserve all raw observations, and checkpoint every attempt."""
-    count = c['benchmark'].get('repetitions', 1)
+    count = c['benchmark']['repetitions']
     conditions = benchmark_conditions(c, phase)
     results = [dict(status='ok', conditions=conditions, rows=[], executions=[], repetitions=[])
                for _ in labels]
     stopped = None
+
     for rep in range(count):
         for arm in ((0, 1) if rep % 2 == 0 else (1, 0)):
             label = labels[arm]
-            output = artifact / label if count == 1 else artifact / label / f'repetition-{rep:03d}'
+            output = artifact / label / f'repetition-{rep:03d}'
+
             try:
                 if stopped:
                     raw = dict(status='incomplete', conditions=conditions, rows=[],
@@ -398,38 +435,48 @@ def paired_benchmark(c, state, workspaces, artifact, labels, phase):
                 kind = ('interrupted_execution' if isinstance(error, KeyboardInterrupt) else
                         'execution_timeout' if isinstance(error, TimeoutError) else 'infrastructure_failure')
                 pending = [e for e in raw.get('executions', []) if e.get('status') == 'running']
+
                 for execution in pending:
                     execution['status'] = kind
                 failure = benchmark_failure(kind, 'controller_exception', raw['error'],
                                             execution=pending[-1] if pending else None)
                 raw.setdefault('failures', []).append(failure)
+
                 if isinstance(error, KeyboardInterrupt):
                     stopped = dict(failure, arm=label, repetition=rep)
+
             if raw.get('stop_schedule'):
                 stopped = benchmark_failure('infrastructure_failure', 'source_integrity_stop',
                                             'Remaining schedule stopped after source-integrity failure',
                                             arm=label, repetition=rep)
+
             if raw.get('failures'):
                 raw['failures'] = [dict(f, arm=label, repetition=rep) for f in raw['failures']]
                 if raw.get('status') == 'ok':
                     raw['status'] = 'incomplete'
             output.mkdir(parents=True, exist_ok=True)
+
             if (output / 'results.json').exists():
                 save(output / 'results.json', raw)
+
             save(output / 'observation.json', raw)
+
             result = results[arm]
             result.setdefault('failures', []).extend(raw.get('failures', []))
             repetition = dict(repetition=rep, artifact=str(output),
                               status=raw.get('status'), error=raw.get('error'))
             result['repetitions'].append(repetition)
+
             if raw.get('status') != 'ok':
                 result['status'] = 'incomplete'
                 result.setdefault('error', raw.get('error', 'Benchmark execution failed'))
             # Require the adapter to report the actual configured conditions.
             reported = dict(raw.get('conditions', {}))
             reported.setdefault('repetitions', count)
+
             if reported != conditions:
                 result['status'] = 'incomplete'
+
                 if not repetition['error']:
                     repetition['error'] = 'Benchmark conditions differ from configuration'
                 result['failures'].append(benchmark_failure('malformed_benchmark_output', 'conditions',
@@ -437,7 +484,9 @@ def paired_benchmark(c, state, workspaces, artifact, labels, phase):
             result['rows'].extend(dict(row, repetition=rep) for row in raw.get('rows', []))
             result['executions'].extend(dict(e, repetition=rep) for e in raw.get('executions', []))
             result.setdefault('imports', []).extend(raw.get('imports', []))
+
             save(artifact / (label + '.json'), result)
+
     for label, result in zip(labels, results):
         try:
             result['aggregates'] = aggregate(result)['rows']
@@ -447,12 +496,15 @@ def paired_benchmark(c, state, workspaces, artifact, labels, phase):
             result.setdefault('failures', []).append(benchmark_failure(
                 'missing_evaluation_units' if str(error).startswith('Missing') else 'malformed_benchmark_output',
                 'incomplete_observations', error, arm=label))
+
         save(artifact / (label + '.json'), result)
+
     return results
 
 
 def calibration_signature(c, phase):
     """Bind calibration to effective settings, pinned baseline, AMLB revision and paths."""
+
     return {'benchmark': c['benchmark'], 'phase': phase, 'base_commit': c['base_commit'],
             'environment': {k: c[k] for k in ('amlb_repo', 'fedot_repo', 'python', 'amlb_python', 'fedot_python')},
             'amlb_commit': workspace_tools.git(c['amlb_repo'], 'rev-parse', 'HEAD')}
@@ -460,20 +512,22 @@ def calibration_signature(c, phase):
 
 def evaluate_benchmarks(c, baseline, candidate, phase):
     rules = copy.deepcopy(c['acceptance'])
-    if rules.get('mode') == 'noise_aware' and (rules.get('calibration') or rules.get('require_calibration')):
-        try:
-            rules['_calibration'] = phase_calibration(c, phase)
-        except (OSError, KeyError, ValueError, TypeError, RuntimeError) as error:
-            return {'outcome': 'INCONCLUSIVE', 'reason': str(error), 'diagnostics': {
-                'classification': 'infrastructure_failure', 'failure_kinds': ['infrastructure_failure'],
-                'failures': [benchmark_failure('infrastructure_failure', 'calibration_unavailable', error)]}}
+
+    try:
+        rules['_calibration'] = phase_calibration(c, phase)
+    except (OSError, KeyError, ValueError, TypeError, RuntimeError) as error:
+        return {'outcome': 'INCONCLUSIVE', 'reason': str(error), 'diagnostics': {
+            'classification': 'infrastructure_failure', 'failure_kinds': ['infrastructure_failure'],
+            'failures': [benchmark_failure('infrastructure_failure', 'calibration_unavailable', error)]}}
     # A successful launcher is not evidence that its scheduled jobs succeeded.
+
     baseline = dict(baseline, status='incomplete') if baseline.get('failures') else baseline
     candidate = dict(candidate, status='incomplete') if candidate.get('failures') else candidate
     decision = evaluate(baseline, candidate, rules)
     failures = [dict(f, arm=f.get('arm') or label) for label, result in
                 (('baseline', baseline), ('candidate', candidate)) for f in result.get('failures', [])]
     complete = baseline.get('status') == candidate.get('status') == 'ok'
+
     if complete:
         try:
             b, candidate_units = aggregate(baseline), aggregate(candidate)
@@ -484,6 +538,7 @@ def evaluate_benchmarks(c, baseline, candidate, phase):
         except (KeyError, ValueError, TypeError) as error:
             complete = False
             failures.append(benchmark_failure('malformed_benchmark_output', 'invalid_observations', error))
+
     decision['diagnostics'] = {
         'classification': ('incomplete_benchmark_evidence' if not complete else
                            'performance_uncertainty' if decision['outcome'] == 'INCONCLUSIVE' else 'complete'),
@@ -492,47 +547,60 @@ def evaluate_benchmarks(c, baseline, candidate, phase):
                  for label, result in (('baseline', baseline), ('candidate', candidate))},
         'attribution': 'Observed arm is recorded; candidate causality is not established.',
     }
+
     if rules.get('_calibration') is not None:
         decision['calibration'] = rules['_calibration']
         decision['calibration_sha256'] = hashlib.sha256(
             json.dumps(rules['_calibration'], sort_keys=True).encode()).hexdigest()
+
     return decision
 
 
 def phase_calibration(c, phase):
     """Read compatible, complete baseline-only evidence; never runs a benchmark."""
     paths = c['acceptance'].get('calibration')
-    if not paths or isinstance(paths, dict) and not paths.get(phase):
-        raise ValueError(f'Fresh {phase} calibration required; run reproducibility and attach its calibration.json')
-    path = Path(paths[phase] if isinstance(paths, dict) else paths)
+
+    if not isinstance(paths, dict) or not paths.get(phase):
+        raise ValueError(f'Fresh {phase} calibration required; run prepare --authorize')
+
+    path = Path(paths[phase])
+
     if not path.is_file():
         raise ValueError(f"Missing {phase} calibration: {path}. Run prepare --authorize before starting a campaign.")
+
     calibration = read(path)
+
     if calibration['signature'] != calibration_signature(c, phase):
         raise ValueError('Calibration incompatible with effective benchmark configuration')
+
     conditions = benchmark_conditions(c, phase)
+
     if calibration['conditions'] != conditions:
         raise ValueError('Calibration conditions differ')
+
     units = calibration['units']
     keys = [(u['task'], u['seed'], u['fold'], u['metric'].removeprefix('neg_')) for u in units]
     expected = {(d['name'], seed, fold, d['metric'].removeprefix('neg_'))
                 for d in conditions['datasets'] for seed in conditions['seeds'] for fold in conditions['folds']}
+
     if set(keys) != expected or len(keys) != len(expected) or any(
             not math.isfinite(u['noise']) or u['noise'] < 0 for u in units):
         raise ValueError('Invalid, incomplete or duplicate calibration units')
+
     return calibration
 
 
 def require_calibrations(c):
-    if c['acceptance'].get('require_calibration'):
-        for phase in ('screening', 'confirmation'):
-            phase_calibration(c, phase)
+    for phase in ('screening', 'confirmation'):
+        phase_calibration(c, phase)
 
 
 def reproducibility(c, phase="screening"):
     """Two repeated baseline arms in the selected phase, without agents or selection."""
+
     if phase not in ('screening', 'confirmation'):
         raise ValueError('Invalid reproducibility phase')
+
     c = copy.deepcopy(c)
     configuration.validate_config(c)
     artifact = Path(c['experiments_dir']) / ('reproducibility-' +
@@ -544,6 +612,7 @@ def reproducibility(c, phase="screening"):
     save(artifact / 'config.json', {'config': c, 'config_sha256': digest,
          'source_commit': c['base_commit'], 'phase': phase, 'codex_calls': 0, **state})
     workspaces = [artifact / (label + '-workspace') for label in ('run-a', 'run-b')]
+
     try:
         for workspace in workspaces:
             workspace_tools.create_worktree(c['fedot_repo'], workspace, c['base_commit'])
@@ -558,10 +627,12 @@ def reproducibility(c, phase="screening"):
         for workspace in workspaces:
             if workspace.exists():
                 workspace_tools.remove_worktree(c['fedot_repo'], workspace)
+
     report = reproducibility_report(results['run-a'], results['run-b'])
     report.update(source_commit=c['base_commit'], config_sha256=digest, phase=phase,
                   artifacts={'run_a': 'run-a.json', 'run_b': 'run-b.json'}, codex_calls=0)
     save(artifact / 'report.json', report)
+
     if report['status'] == 'ok':
         a, b = aggregate(results['run-a']), aggregate(results['run-b'])
         units = []
@@ -573,4 +644,5 @@ def reproducibility(c, phase="screening"):
                           'noise': max(abs(rb['mean']-ra['mean']), math.hypot(ra['stddev'], rb['stddev']))})
         save(artifact / 'calibration.json', {'signature': calibration_signature(c, phase),
              'conditions': a['conditions'], 'units': units, 'source_report': str(artifact / 'report.json')})
+
     return artifact

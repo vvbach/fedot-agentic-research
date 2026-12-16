@@ -39,12 +39,11 @@ def safe_path(value):
     return bool(value) and not p.is_absolute() and '..' not in p.parts and '.git' not in p.parts
 
 
-def parse_hypothesis(raw, *, require_quality=False):
+def parse_hypothesis(raw):
     value = json.loads(raw)
     required = {'title', 'description', 'target_files', 'expected_improvement', 'validation_plan'}
     quality = {'algorithmic_limitation', 'proposed_mechanism', 'fixed_budget_rationale', 'possible_regressions'}
-    if not isinstance(value, dict) or (set(value) != required | quality and
-            (require_quality or set(value) != required)):
+    if not isinstance(value, dict) or set(value) != required | quality:
         raise ValueError('Hypothesis must contain exactly the schema fields')
     for key in set(value) - {'target_files'}:
         if not isinstance(value[key], str) or not value[key].strip():
@@ -95,7 +94,7 @@ class Agent:
                   'other directories, or experiment artifacts. Use only the supplied context '
                   'as research history. Return the requested JSON.\n' + json.dumps(context, ensure_ascii=False))
         return parse_hypothesis(self.invoke(prompt, json.loads(SCHEMA.read_text()),
-                                            'research', 'read-only'), require_quality=True)
+                                            'research', 'read-only'))
 
     def develop(self, hypothesis, workspace):
         if Path(workspace).resolve() != self.workspace.resolve():

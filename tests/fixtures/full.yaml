@@ -59,14 +59,13 @@ benchmark:
   cores: 2
   max_mem_size_mb: 4096
 acceptance:
-  mode: noise_aware
-  regression_safety: noise_aware
-  require_calibration: true
   min_pairs: 6
   min_mean_gain: 0.001
-  max_pair_regression: 0.01
   noise_multiplier: 2.0
   metrics:
     auc: {scale: 1.0, max_regression: 0.01}
     logloss: {scale: 1.0, max_regression: 0.01}
     rmse: {scale: 1.0, max_regression: 0.01}
+  calibration:
+    screening: experiments/calibration/screening.json
+    confirmation: experiments/calibration/confirmation.json

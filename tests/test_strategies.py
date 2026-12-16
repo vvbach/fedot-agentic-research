@@ -25,8 +25,8 @@ def result(gains, spread=0):
 
 
 def rules():
-    return dict(mode='noise_aware', regression_safety='noise_aware', min_pairs=1,
-                min_mean_gain=.001, max_pair_regression=.01, noise_multiplier=2,
+    return dict(min_pairs=1,
+                min_mean_gain=.001, noise_multiplier=2,
                 metrics={'auc': dict(scale=1., max_regression=.01)})
 
 
@@ -83,17 +83,6 @@ def test_noise_policy_boundaries_are_conservative(kind):
     assert decision['outcome'] == 'INCONCLUSIVE'
     if kind != 'minimum_gain':
         assert decision['units'][0]['safety'] == 'uncertain'
-
-
-@pytest.mark.parametrize('gain,spread', [(-.015, .01), (-.005, .001), (.04, .001), (.002, .002)])
-def test_hard_safety_default_matches_explicit_historical_policy(gain, spread):
-    hard = rules()
-    hard.pop('regression_safety')
-    a, b = result([0]), result([gain], spread)
-    assert evaluate(a, b, hard) == evaluate(a, b, dict(hard, regression_safety='hard'))
-    if gain == -.015:
-        assert evaluate(a, b, hard)['outcome'] == 'REJECT'
-        assert evaluate(a, b, rules())['outcome'] == 'INCONCLUSIVE'
 
 
 @pytest.mark.parametrize('validation,expected', [('invalid', 'REJECT'), ('interrupted', 'INCONCLUSIVE')])
@@ -168,17 +157,16 @@ def test_independent_never_receives_prior_records():
 
 @pytest.mark.parametrize('field', ['algorithmic_limitation', 'proposed_mechanism',
                                   'fixed_budget_rationale', 'possible_regressions'])
-def test_new_agent_requires_quality_fields_but_historical_parsing_survives(field):
+def test_agent_requires_full_quality_schema(field):
     value = hypothesis()
-    assert parse_hypothesis(json.dumps(value), require_quality=True) == value
+    assert parse_hypothesis(json.dumps(value)) == value
     value.pop(field)
     with pytest.raises(ValueError):
-        parse_hypothesis(json.dumps(value), require_quality=True)
+        parse_hypothesis(json.dumps(value))
     legacy = {k: v for k, v in hypothesis().items() if k not in {
         'algorithmic_limitation', 'proposed_mechanism', 'fixed_budget_rationale', 'possible_regressions'}}
-    assert parse_hypothesis(json.dumps(legacy)) == legacy
     with pytest.raises(ValueError):
-        parse_hypothesis(json.dumps(legacy), require_quality=True)
+        parse_hypothesis(json.dumps(legacy))
 
 
 def test_agent_prompt_schema_and_quality_using_fake_response(tmp_path, monkeypatch):
@@ -304,7 +292,7 @@ def test_source_inheritance_and_history_survive_mocked_three_iteration_run(tmp_p
 
 def test_default_configuration_uses_fixed_budget():
     c = configuration.load_config(configuration.ROOT / 'configs/research.yaml')
-    assert c['acceptance']['require_calibration'] is True
+    assert not {'mode', 'regression_safety', 'require_calibration', 'max_pair_regression'} & c['acceptance'].keys()
     assert set(c['acceptance']['calibration']) == {'screening', 'confirmation'}
     assert c['limits']['iterations'] == 5 and c['limits']['candidates_per_iteration'] == 1
     assert c['limits']['codex_calls'] == 10
@@ -317,3 +305,24 @@ def test_default_configuration_uses_fixed_budget():
     screening, confirmation = (len(c['benchmark'][phase]['datasets'])*3*2*3*2
                                for phase in ('screening', 'confirmation'))
     assert screening == 108 and confirmation == 72
+
+
+@pytest.mark.parametrize('option,value', [
+    ('mode', 'legacy'), ('mode', 'noise_aware'), ('regression_safety', 'hard'),
+    ('regression_safety', 'noise_aware'), ('require_calibration', False),
+    ('require_calibration', True), ('max_pair_regression', .01)])
+def test_removed_acceptance_options_are_explicit_errors(option, value):
+    c = config()
+    c['acceptance'][option] = value
+    with pytest.raises(ValueError, match='Unsupported legacy acceptance options'):
+        configuration.validate_config(c)
+    with pytest.raises(ValueError, match='Unsupported legacy acceptance options'):
+        evaluate(result([0]), result([.1]), dict(rules(), **{option: value}))
+
+
+@pytest.mark.parametrize('paths', [None, '/old/calibration.json', {'screening': '/only.json'}])
+def test_legacy_calibration_configuration_rejected(paths):
+    c = config()
+    c['acceptance']['calibration'] = paths
+    with pytest.raises(ValueError, match='calibration paths'):
+        configuration.validate_config(c)
