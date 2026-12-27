@@ -1,0 +1,94 @@
+
+fedot_repo: ../FEDOT
+amlb_repo: ../automlbenchmark
+base_commit: af30920c620b8ef5dde1e09a8ee6604ee3344620
+strategy: independent
+objective: >
+  Investigate the inconsistency between training-time
+  and prediction-time preprocessing of nominal input.
+
+  A diagnostic experiment passed the same training rows
+  through both preprocessing stages and found that
+  8 out of 30 features produced inconsistent categorical
+  representations.
+
+  Identify the root cause and propose a minimal,
+  generalizable correction that preserves existing
+  preprocessing behavior and passes regression tests
+experiments_dir: experiments/phishing
+python: ../automlbenchmark/frameworks/FEDOT/venv/bin/python
+amlb_python: ../automlbenchmark/.venv/bin/python
+fedot_python: ../automlbenchmark/frameworks/FEDOT/venv/bin/python
+codex:
+  executable: codex
+  model: gpt-6.2-sol
+  reasoning_effort: high
+  timeout: 900
+limits:
+  iterations: 5
+  candidates_per_iteration: 1
+  codex_calls: 10
+  deadline_seconds: 172800
+  test_timeout: 300
+  benchmark_timeout: 4200
+  memory_chars: 8000
+permitted_paths:
+- fedot/
+research_paths:
+- fedot/preprocessing/
+- fedot/core/data/
+- fedot/api/api_utils/
+validation_commands:
+- - '{python}'
+  - -m
+  - pytest
+  - -q
+  - test/unit
+  - -k
+  - not test_positive_window_size_in_fast_topo and not test_topological_node
+benchmark:
+  repetitions: 3
+  screening:
+    datasets:
+    - name: phishing
+      openml_task_id: 359971
+      metric: auc
+    seeds:
+    - 42
+    - 43
+    folds:
+    - 0
+    - 1
+    - 2
+  confirmation:
+    datasets:
+    - name: phishing
+      openml_task_id: 359971
+      metric: auc
+    - name: churn
+      openml_task_id: 359968
+      metric: auc
+    - name: credit-g
+      openml_task_id: 31
+      metric: auc
+    seeds:
+    - 45
+    - 46
+    folds:
+    - 3
+    - 4
+    - 5
+  max_runtime_seconds: 120
+  cores: 2
+  max_mem_size_mb: 4096
+acceptance:
+  min_pairs: 6
+  min_mean_gain: 0.001
+  noise_multiplier: 2.0
+  metrics:
+    auc:
+      scale: 1.0
+      max_regression: 0.01
+  calibration:
+    screening: experiments/phishing/calibration/screening.json
+    confirmation: experiments/phishing/calibration/confirmation.json

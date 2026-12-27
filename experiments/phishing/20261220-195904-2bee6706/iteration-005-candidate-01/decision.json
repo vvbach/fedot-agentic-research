@@ -1,0 +1,425 @@
+{
+  "outcome": "KEEP",
+  "reason": "Improvement exceeds noise envelope and minimum gain; all units safe.",
+  "units": [
+    {
+      "task": "phishing",
+      "seed": 42,
+      "fold": 0,
+      "metric": "auc",
+      "gain": 0.23286566666666664,
+      "margin": 0.0011274922024859509,
+      "baseline": {
+        "task": "phishing",
+        "seed": 42,
+        "fold": 0,
+        "metric": "auc",
+        "score": 0.7618940000000001,
+        "duration_seconds": 94.69999999999999,
+        "mean": 0.7618940000000001,
+        "stddev": 9.165696918400446e-05,
+        "observations": [
+          0.761789,
+          0.761958,
+          0.761935
+        ],
+        "repetitions": 3
+      },
+      "candidate": {
+        "task": "phishing",
+        "seed": 42,
+        "fold": 0,
+        "metric": "auc",
+        "score": 0.9947596666666667,
+        "duration_seconds": 94.7,
+        "mean": 0.9947596666666667,
+        "stddev": 7.505553499424567e-06,
+        "observations": [
+          0.994751,
+          0.994764,
+          0.994764
+        ],
+        "repetitions": 3
+      },
+      "lower": 0.23173817446418069,
+      "upper": 0.2339931588691526,
+      "max_regression": 0.01,
+      "safety": "satisfied"
+    },
+    {
+      "task": "phishing",
+      "seed": 42,
+      "fold": 1,
+      "metric": "auc",
+      "gain": 0.2257929999999999,
+      "margin": 0.0012969312497841945,
+      "baseline": {
+        "task": "phishing",
+        "seed": 42,
+        "fold": 1,
+        "metric": "auc",
+        "score": 0.7717283333333333,
+        "duration_seconds": 91.36666666666667,
+        "mean": 0.7717283333333333,
+        "stddev": 0.0006484615126076217,
+        "observations": [
+          0.771003,
+          0.77193,
+          0.772252
+        ],
+        "repetitions": 3
+      },
+      "candidate": {
+        "task": "phishing",
+        "seed": 42,
+        "fold": 1,
+        "metric": "auc",
+        "score": 0.9975213333333333,
+        "duration_seconds": 93.43333333333334,
+        "mean": 0.9975213333333333,
+        "stddev": 2.3094010767608126e-06,
+        "observations": [
+          0.997524,
+          0.99752,
+          0.99752
+        ],
+        "repetitions": 3
+      },
+      "lower": 0.22449606875021572,
+      "upper": 0.2270899312497841,
+      "max_regression": 0.01,
+      "safety": "satisfied"
+    },
+    {
+      "task": "phishing",
+      "seed": 42,
+      "fold": 2,
+      "metric": "auc",
+      "gain": 0.227788,
+      "margin": 0.0,
+      "baseline": {
+        "task": "phishing",
+        "seed": 42,
+        "fold": 2,
+        "metric": "auc",
+        "score": 0.769676,
+        "duration_seconds": 85.96666666666665,
+        "mean": 0.769676,
+        "stddev": 0.0,
+        "observations": [
+          0.769676,
+          0.769676,
+          0.769676
+        ],
+        "repetitions": 3
+      },
+      "candidate": {
+        "task": "phishing",
+        "seed": 42,
+        "fold": 2,
+        "metric": "auc",
+        "score": 0.997464,
+        "duration_seconds": 90.0,
+        "mean": 0.997464,
+        "stddev": 0.0,
+        "observations": [
+          0.997464,
+          0.997464,
+          0.997464
+        ],
+        "repetitions": 3
+      },
+      "lower": 0.227788,
+      "upper": 0.227788,
+      "max_regression": 0.01,
+      "safety": "satisfied"
+    },
+    {
+      "task": "phishing",
+      "seed": 43,
+      "fold": 0,
+      "metric": "auc",
+      "gain": 0.23309400000000002,
+      "margin": 0.0011845786874102305,
+      "baseline": {
+        "task": "phishing",
+        "seed": 43,
+        "fold": 0,
+        "metric": "auc",
+        "score": 0.7616623333333333,
+        "duration_seconds": 94.89999999999999,
+        "mean": 0.7616623333333333,
+        "stddev": 0.0005922502286477425,
+        "observations": [
+          0.762346,
+          0.761335,
+          0.761306
+        ],
+        "repetitions": 3
+      },
+      "candidate": {
+        "task": "phishing",
+        "seed": 43,
+        "fold": 0,
+        "metric": "auc",
+        "score": 0.9947563333333334,
+        "duration_seconds": 94.53333333333335,
+        "mean": 0.9947563333333334,
+        "stddev": 6.806859285518718e-06,
+        "observations": [
+          0.994754,
+          0.994751,
+          0.994764
+        ],
+        "repetitions": 3
+      },
+      "lower": 0.2319094213125898,
+      "upper": 0.23427857868741025,
+      "max_regression": 0.01,
+      "safety": "satisfied"
+    },
+    {
+      "task": "phishing",
+      "seed": 43,
+      "fold": 1,
+      "metric": "auc",
+      "gain": 0.22547833333333323,
+      "margin": 0.0004071134158110461,
+      "baseline": {
+        "task": "phishing",
+        "seed": 43,
+        "fold": 1,
+        "metric": "auc",
+        "score": 0.772043,
+        "duration_seconds": 92.46666666666668,
+        "mean": 0.772043,
+        "stddev": 0.00014660491124110657,
+        "observations": [
+          0.772119,
+          0.772136,
+          0.771874
+        ],
+        "repetitions": 3
+      },
+      "candidate": {
+        "task": "phishing",
+        "seed": 43,
+        "fold": 1,
+        "metric": "auc",
+        "score": 0.9975213333333333,
+        "duration_seconds": 93.5,
+        "mean": 0.9975213333333333,
+        "stddev": 2.3094010767608126e-06,
+        "observations": [
+          0.997524,
+          0.99752,
+          0.99752
+        ],
+        "repetitions": 3
+      },
+      "lower": 0.2250712199175222,
+      "upper": 0.22588544674914426,
+      "max_regression": 0.01,
+      "safety": "satisfied"
+    },
+    {
+      "task": "phishing",
+      "seed": 43,
+      "fold": 2,
+      "metric": "auc",
+      "gain": 0.227788,
+      "margin": 0.0,
+      "baseline": {
+        "task": "phishing",
+        "seed": 43,
+        "fold": 2,
+        "metric": "auc",
+        "score": 0.769676,
+        "duration_seconds": 89.83333333333333,
+        "mean": 0.769676,
+        "stddev": 0.0,
+        "observations": [
+          0.769676,
+          0.769676,
+          0.769676
+        ],
+        "repetitions": 3
+      },
+      "candidate": {
+        "task": "phishing",
+        "seed": 43,
+        "fold": 2,
+        "metric": "auc",
+        "score": 0.997464,
+        "duration_seconds": 89.0,
+        "mean": 0.997464,
+        "stddev": 0.0,
+        "observations": [
+          0.997464,
+          0.997464,
+          0.997464
+        ],
+        "repetitions": 3
+      },
+      "lower": 0.227788,
+      "upper": 0.227788,
+      "max_regression": 0.01,
+      "safety": "satisfied"
+    }
+  ],
+  "mean_gain": 0.22880116666666664,
+  "noise_margin": 0.0006693525925819037,
+  "lower": 0.22813181407408473,
+  "upper": 0.22947051925924855,
+  "regression_safety": "noise_aware",
+  "diagnostics": {
+    "classification": "complete",
+    "failure_kinds": [],
+    "failures": [],
+    "arms": {
+      "baseline": {
+        "status": "ok",
+        "valid_observations": 18
+      },
+      "candidate": {
+        "status": "ok",
+        "valid_observations": 18
+      }
+    },
+    "attribution": "Observed arm is recorded; candidate causality is not established."
+  },
+  "calibration": {
+    "signature": {
+      "benchmark": {
+        "repetitions": 3,
+        "screening": {
+          "datasets": [
+            {
+              "name": "phishing",
+              "openml_task_id": 359971,
+              "metric": "auc"
+            }
+          ],
+          "seeds": [
+            42,
+            43
+          ],
+          "folds": [
+            0,
+            1,
+            2
+          ]
+        },
+        "confirmation": {
+          "datasets": [
+            {
+              "name": "phishing",
+              "openml_task_id": 359971,
+              "metric": "auc"
+            },
+            {
+              "name": "churn",
+              "openml_task_id": 359968,
+              "metric": "auc"
+            },
+            {
+              "name": "credit-g",
+              "openml_task_id": 31,
+              "metric": "auc"
+            }
+          ],
+          "seeds": [
+            45,
+            46
+          ],
+          "folds": [
+            3,
+            4,
+            5
+          ]
+        },
+        "max_runtime_seconds": 120,
+        "cores": 2,
+        "max_mem_size_mb": 4096
+      },
+      "phase": "screening",
+      "base_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+      "environment": {
+        "amlb_repo": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "fedot_repo": "/home/vvbach/Documents/FEDOT-workspace/FEDOT",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "amlb_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+        "fedot_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python"
+      },
+      "amlb_commit": "dfe8d21871e2dec2b7cab6c9fbfe3575ce4dadc6"
+    },
+    "conditions": {
+      "datasets": [
+        {
+          "name": "phishing",
+          "openml_task_id": 359971,
+          "metric": "auc"
+        }
+      ],
+      "seeds": [
+        42,
+        43
+      ],
+      "folds": [
+        0,
+        1,
+        2
+      ],
+      "max_runtime_seconds": 120,
+      "cores": 2,
+      "max_mem_size_mb": 4096,
+      "repetitions": 3
+    },
+    "units": [
+      {
+        "task": "phishing",
+        "seed": 42,
+        "fold": 0,
+        "metric": "auc",
+        "noise": 0.0005637461012429754
+      },
+      {
+        "task": "phishing",
+        "seed": 42,
+        "fold": 1,
+        "metric": "auc",
+        "noise": 0.0003248281596988196
+      },
+      {
+        "task": "phishing",
+        "seed": 42,
+        "fold": 2,
+        "metric": "auc",
+        "noise": 0.0
+      },
+      {
+        "task": "phishing",
+        "seed": 43,
+        "fold": 0,
+        "metric": "auc",
+        "noise": 0.00047599999999992093
+      },
+      {
+        "task": "phishing",
+        "seed": 43,
+        "fold": 1,
+        "metric": "auc",
+        "noise": 0.00020355670790552305
+      },
+      {
+        "task": "phishing",
+        "seed": 43,
+        "fold": 2,
+        "metric": "auc",
+        "noise": 0.0
+      }
+    ],
+    "source_report": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/reproducibility-20261218T180133Z-44db9912/report.json"
+  },
+  "calibration_sha256": "2bf75354497a94f748c383aea6a046e03d35b29f6d63cc1c3b4a4947ad1dad19"
+}

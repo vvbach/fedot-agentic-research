@@ -1,0 +1,64 @@
+FF.....                                                                  [100%]
+=================================== FAILURES ===================================
+___________________ test_numeric_strings_keep_fitted_labels ____________________
+/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/test_fitted_category_mapping.py:58: in test_numeric_strings_keep_fitted_labels
+    np.testing.assert_array_equal(predicted.features, fitted.features[[2, 0, 1]])
+/home/vvbach/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E    x: array([['3.0'],
+E          ['1.0'],
+E          ['2.0']], dtype=object)
+E    y: array([['3'],
+E          ['1'],
+E          ['2']], dtype=object)
+----------------------------- Captured stdout call -----------------------------
+2026-12-24 04:22:54,177 - TableTypesCorrector - Preprocessing defines the following columns as categorical: [0]
+------------------------------ Captured log call -------------------------------
+INFO     root:data_types.py:345 TableTypesCorrector - Preprocessing defines the following columns as categorical: [0]
+____________________ test_numeric_values_keep_fitted_labels ____________________
+/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/test_fitted_category_mapping.py:69: in test_numeric_values_keep_fitted_labels
+    np.testing.assert_array_equal(predicted.features, fitted.features[[2, 0, 1]])
+/home/vvbach/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E    x: array([['3.0'],
+E          ['1.0'],
+E          ['2.0']], dtype=object)
+E    y: array([['3'],
+E          ['1'],
+E          ['2']], dtype=object)
+----------------------------- Captured stdout call -----------------------------
+2026-12-24 04:22:54,473 - TableTypesCorrector - Preprocessing defines the following columns as categorical: [0]
+------------------------------ Captured log call -------------------------------
+INFO     root:data_types.py:345 TableTypesCorrector - Preprocessing defines the following columns as categorical: [0]
+=============================== warnings summary ===============================
+../../../home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/lib/python3.10/site-packages/hyperopt/atpe.py:19
+  /home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/lib/python3.10/site-packages/hyperopt/atpe.py:19: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+
+../../../home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/lib/python3.10/site-packages/pkg_resources/__init__.py:3148
+  /home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/lib/python3.10/site-packages/pkg_resources/__init__.py:3148: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+test_fitted_category_mapping.py::test_numeric_strings_keep_fitted_labels
+test_fitted_category_mapping.py::test_known_levels_keep_distinct_codes
+test_fitted_category_mapping.py::test_unseen_level_does_not_reuse_existing_code
+test_fitted_category_mapping.py::test_missing_numeric_string_is_not_mapped_to_known_category
+test_fitted_category_mapping.py::test_non_numeric_categories_are_unchanged
+test_fitted_category_mapping.py::test_high_cardinality_numeric_column_stays_numeric
+  /tmp/tmp.AeQNRkxWP7/baseline/fedot/preprocessing/data_types.py:424: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+    table_of_types = table_of_types.replace({np.nan: None}).applymap(lambda el: TYPE_TO_ID[type(el)])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../../../home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/test_fitted_category_mapping.py::test_numeric_strings_keep_fitted_labels
+FAILED ../../../home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/test_fitted_category_mapping.py::test_numeric_values_keep_fitted_labels
+2 failed, 5 passed, 8 warnings in 4.16s

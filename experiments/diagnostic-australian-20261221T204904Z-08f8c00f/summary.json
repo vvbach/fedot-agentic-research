@@ -1,0 +1,58 @@
+{
+  "purpose": "Exploratory mechanism diagnostic on previously examined fold; not holdout evidence.",
+  "arms": [
+    {
+      "arm": "A_baseline",
+      "source_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+      "fitted_label_reuse": "not_present",
+      "completed_repetitions": 3,
+      "expected_repetitions": 3,
+      "mean_auc": 0.913413,
+      "stddev_auc": 0.0,
+      "auc_values": [
+        0.913413,
+        0.913413,
+        0.913413
+      ],
+      "status": "ok",
+      "delta_vs_baseline": 0.0
+    },
+    {
+      "arm": "B_candidate",
+      "source_commit": "cfa5773955da087e7a1c7b664e390037ec0febfb",
+      "fitted_label_reuse": "enabled",
+      "completed_repetitions": 3,
+      "expected_repetitions": 3,
+      "mean_auc": 0.895586,
+      "stddev_auc": 0.0,
+      "auc_values": [
+        0.895586,
+        0.895586,
+        0.895586
+      ],
+      "status": "ok",
+      "delta_vs_baseline": -0.017827000000000037
+    },
+    {
+      "arm": "C_mapping_disabled",
+      "source_commit": "cfa5773955da087e7a1c7b664e390037ec0febfb",
+      "fitted_label_reuse": "disabled",
+      "completed_repetitions": 3,
+      "expected_repetitions": 3,
+      "mean_auc": 0.913413,
+      "stddev_auc": 0.0,
+      "auc_values": [
+        0.913413,
+        0.913413,
+        0.913413
+      ],
+      "status": "ok",
+      "delta_vs_baseline": 0.0
+    }
+  ],
+  "contrasts": {
+    "candidate_minus_baseline": -0.017827000000000037,
+    "disabled_minus_candidate": 0.017827000000000037,
+    "disabled_minus_baseline": 0.0
+  }
+}

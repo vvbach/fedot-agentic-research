@@ -1,0 +1,3 @@
+dataset,metric,expected_units,complete_matched_units,A_completed_jobs,A_mean_auc,B_completed_jobs,B_mean_auc,C_completed_jobs,C_mean_auc,candidate_minus_baseline,candidate_minus_disabled,disabled_minus_baseline,status
+phishing,auc,6,6,18,0.7735658333333333,18,0.9969057222222223,18,0.7748487222222222,0.223339888888889,0.22205700000000006,0.0012828888888889445,ok
+churn,auc,6,6,18,0.8151393333333333,18,0.9158103333333333,18,0.8151393333333333,0.10067099999999995,0.10067099999999995,0.0,ok

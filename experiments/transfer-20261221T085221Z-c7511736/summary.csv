@@ -1,0 +1,6 @@
+dataset,metric,baseline,candidate,gain_oriented,gain_normalized,noise_margin_normalized,matched_units,safe_units,regression_units,uncertain_units,outcome,reason
+credit-g,auc,0.7793120555555556,0.7785184444444444,-0.0007936111111112032,-0.0007936111111111107,0.004062041795722728,6,5,0,1,INCONCLUSIVE,Per-unit regression safety is uncertain.
+australian,auc,0.9395137222222223,0.9360878888888889,-0.00342583333333335,-0.0034258333333333315,0.02576060457478672,6,2,2,2,REJECT,Per-unit upper bound below regression safety limit.
+kc2,auc,0.7262257222222221,0.7339246111111111,0.007698888888888922,0.007698888888888922,0.089246892859868,6,0,0,6,INCONCLUSIVE,Per-unit regression safety is uncertain.
+car,logloss,0.19146544444444444,0.18764177777777777,0.0038236666666666697,0.003823666666666665,0.02159790377002498,6,4,0,2,INCONCLUSIVE,Per-unit regression safety is uncertain.
+cholesterol,rmse,51.9113,51.51977222222222,0.3915277777777746,0.008139446181571851,0.037049727157592846,6,0,0,6,INCONCLUSIVE,Per-unit regression safety is uncertain.

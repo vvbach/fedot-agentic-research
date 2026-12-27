@@ -1,0 +1,4225 @@
+{
+  "baseline": {
+    "status": "ok",
+    "conditions": {
+      "datasets": [
+        {
+          "name": "phishing",
+          "openml_task_id": 359971,
+          "metric": "auc"
+        },
+        {
+          "name": "churn",
+          "openml_task_id": 359968,
+          "metric": "auc"
+        },
+        {
+          "name": "credit-g",
+          "openml_task_id": 31,
+          "metric": "auc"
+        }
+      ],
+      "seeds": [
+        45,
+        46
+      ],
+      "folds": [
+        3,
+        4,
+        5
+      ],
+      "max_runtime_seconds": 120,
+      "cores": 2,
+      "max_mem_size_mb": 4096,
+      "repetitions": 3
+    },
+    "rows": [
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.774549,
+        "duration_seconds": 89.2,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764706,
+        "duration_seconds": 80.1,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.785266,
+        "duration_seconds": 88.9,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.829049,
+        "duration_seconds": 73.7,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.806855,
+        "duration_seconds": 73.4,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.809514,
+        "duration_seconds": 68.2,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.760476,
+        "duration_seconds": 71.4,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 73.9,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 73.2,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.774351,
+        "duration_seconds": 87.5,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.763633,
+        "duration_seconds": 81.4,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.785213,
+        "duration_seconds": 86.5,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.829049,
+        "duration_seconds": 73.1,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.806855,
+        "duration_seconds": 75.4,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.809514,
+        "duration_seconds": 68.7,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.809048,
+        "duration_seconds": 70.8,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 73.4,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 73.7,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.774013,
+        "duration_seconds": 89.4,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.765545,
+        "duration_seconds": 96.3,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.785425,
+        "duration_seconds": 90.9,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.829049,
+        "duration_seconds": 71.6,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.806855,
+        "duration_seconds": 74.9,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.809514,
+        "duration_seconds": 68.8,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.809048,
+        "duration_seconds": 73.9,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 71.0,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 73.1,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.774278,
+        "duration_seconds": 90.2,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.765432,
+        "duration_seconds": 98.1,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.785528,
+        "duration_seconds": 88.2,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.829049,
+        "duration_seconds": 81.3,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.806855,
+        "duration_seconds": 73.2,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.809514,
+        "duration_seconds": 73.2,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.76619,
+        "duration_seconds": 73.2,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 70.0,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 73.0,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.774013,
+        "duration_seconds": 88.4,
+        "repetition": 2
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.765343,
+        "duration_seconds": 81.2,
+        "repetition": 2
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.785266,
+        "duration_seconds": 87.5,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.829049,
+        "duration_seconds": 79.6,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.806855,
+        "duration_seconds": 70.6,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.809514,
+        "duration_seconds": 69.2,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.767143,
+        "duration_seconds": 72.1,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 80.0,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 72.5,
+        "repetition": 2
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.774394,
+        "duration_seconds": 88.6,
+        "repetition": 2
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.765084,
+        "duration_seconds": 83.0,
+        "repetition": 2
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.785691,
+        "duration_seconds": 86.2,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.829049,
+        "duration_seconds": 78.0,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.806855,
+        "duration_seconds": 74.4,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.809514,
+        "duration_seconds": 73.8,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.809048,
+        "duration_seconds": 71.3,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 70.5,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 73.2,
+        "repetition": 2
+      }
+    ],
+    "executions": [
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000/seed-45",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=45",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000/amlb-45.log",
+        "seed": 45,
+        "arm": "baseline",
+        "repetition": 0,
+        "returncode": 0,
+        "seconds": 693.5266788005829
+      },
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000/seed-46",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=46",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000/amlb-46.log",
+        "seed": 46,
+        "arm": "baseline",
+        "repetition": 0,
+        "returncode": 0,
+        "seconds": 691.7632267475128
+      },
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001/seed-45",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=45",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001/amlb-45.log",
+        "seed": 45,
+        "arm": "baseline",
+        "repetition": 1,
+        "returncode": 0,
+        "seconds": 711.2239558696747
+      },
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001/seed-46",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=46",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001/amlb-46.log",
+        "seed": 46,
+        "arm": "baseline",
+        "repetition": 1,
+        "returncode": 0,
+        "seconds": 721.8988552093506
+      },
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002/seed-45",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=45",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002/amlb-45.log",
+        "seed": 45,
+        "arm": "baseline",
+        "repetition": 2,
+        "returncode": 0,
+        "seconds": 702.4069559574127
+      },
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002/seed-46",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=46",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002/amlb-46.log",
+        "seed": 46,
+        "arm": "baseline",
+        "repetition": 2,
+        "returncode": 0,
+        "seconds": 700.4424562454224
+      }
+    ],
+    "repetitions": [
+      {
+        "repetition": 0,
+        "artifact": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-000",
+        "status": "ok",
+        "error": null
+      },
+      {
+        "repetition": 1,
+        "artifact": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-001",
+        "status": "ok",
+        "error": null
+      },
+      {
+        "repetition": 2,
+        "artifact": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline/repetition-002",
+        "status": "ok",
+        "error": null
+      }
+    ],
+    "failures": [],
+    "imports": [
+      {
+        "pid": 619893,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 620295,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 620693,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 621103,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 621810,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 622475,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 623122,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 623841,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 624479,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 625167,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 625570,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 625977,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 626381,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 627057,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 627767,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 628402,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 629093,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 629760,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 652897,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 653298,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 653775,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 654179,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 654841,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 655490,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 656147,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 656863,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 657572,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 658314,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 658722,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 659203,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 659604,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 660428,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 661117,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 661749,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 662496,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 663212,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 664009,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 664421,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 664818,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 665229,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 665898,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 666493,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 667147,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 667804,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 668527,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 669246,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 669667,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 670113,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 670512,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 671214,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 671914,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 672589,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 673336,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 674021,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/baseline-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      }
+    ],
+    "aggregates": [
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.7741916666666666,
+        "duration_seconds": 89.0,
+        "mean": 0.7741916666666666,
+        "stddev": 0.0003094597442856925,
+        "observations": [
+          0.774549,
+          0.774013,
+          0.774013
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.765198,
+        "duration_seconds": 85.86666666666666,
+        "mean": 0.765198,
+        "stddev": 0.0004378915390824669,
+        "observations": [
+          0.764706,
+          0.765545,
+          0.765343
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.785319,
+        "duration_seconds": 89.10000000000001,
+        "mean": 0.785319,
+        "stddev": 9.179869280116219e-05,
+        "observations": [
+          0.785266,
+          0.785425,
+          0.785266
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.829049,
+        "duration_seconds": 74.96666666666667,
+        "mean": 0.829049,
+        "stddev": 0.0,
+        "observations": [
+          0.829049,
+          0.829049,
+          0.829049
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.806855,
+        "duration_seconds": 72.96666666666667,
+        "mean": 0.806855,
+        "stddev": 0.0,
+        "observations": [
+          0.806855,
+          0.806855,
+          0.806855
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.809514,
+        "duration_seconds": 68.73333333333333,
+        "mean": 0.809514,
+        "stddev": 0.0,
+        "observations": [
+          0.809514,
+          0.809514,
+          0.809514
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.778889,
+        "duration_seconds": 72.46666666666667,
+        "mean": 0.778889,
+        "stddev": 0.02633032819772664,
+        "observations": [
+          0.760476,
+          0.809048,
+          0.767143
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 74.96666666666667,
+        "mean": 0.764286,
+        "stddev": 0.0,
+        "observations": [
+          0.764286,
+          0.764286,
+          0.764286
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 72.93333333333334,
+        "mean": 0.828571,
+        "stddev": 0.0,
+        "observations": [
+          0.828571,
+          0.828571,
+          0.828571
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.7743410000000001,
+        "duration_seconds": 88.76666666666665,
+        "mean": 0.7743410000000001,
+        "stddev": 5.864298764558438e-05,
+        "observations": [
+          0.774351,
+          0.774278,
+          0.774394
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.7647163333333333,
+        "duration_seconds": 87.5,
+        "mean": 0.7647163333333333,
+        "stddev": 0.0009541930272923411,
+        "observations": [
+          0.763633,
+          0.765432,
+          0.765084
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.7854773333333334,
+        "duration_seconds": 86.96666666666665,
+        "mean": 0.7854773333333334,
+        "stddev": 0.00024299451296958623,
+        "observations": [
+          0.785213,
+          0.785528,
+          0.785691
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.829049,
+        "duration_seconds": 77.46666666666665,
+        "mean": 0.829049,
+        "stddev": 0.0,
+        "observations": [
+          0.829049,
+          0.829049,
+          0.829049
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.806855,
+        "duration_seconds": 74.33333333333334,
+        "mean": 0.806855,
+        "stddev": 0.0,
+        "observations": [
+          0.806855,
+          0.806855,
+          0.806855
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.809514,
+        "duration_seconds": 71.89999999999999,
+        "mean": 0.809514,
+        "stddev": 0.0,
+        "observations": [
+          0.809514,
+          0.809514,
+          0.809514
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.794762,
+        "duration_seconds": 71.76666666666667,
+        "mean": 0.794762,
+        "stddev": 0.024744077836928953,
+        "observations": [
+          0.809048,
+          0.76619,
+          0.809048
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 71.3,
+        "mean": 0.764286,
+        "stddev": 0.0,
+        "observations": [
+          0.764286,
+          0.764286,
+          0.764286
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 73.3,
+        "mean": 0.828571,
+        "stddev": 0.0,
+        "observations": [
+          0.828571,
+          0.828571,
+          0.828571
+        ],
+        "repetitions": 3
+      }
+    ]
+  },
+  "final": {
+    "status": "ok",
+    "conditions": {
+      "datasets": [
+        {
+          "name": "phishing",
+          "openml_task_id": 359971,
+          "metric": "auc"
+        },
+        {
+          "name": "churn",
+          "openml_task_id": 359968,
+          "metric": "auc"
+        },
+        {
+          "name": "credit-g",
+          "openml_task_id": 31,
+          "metric": "auc"
+        }
+      ],
+      "seeds": [
+        45,
+        46
+      ],
+      "folds": [
+        3,
+        4,
+        5
+      ],
+      "max_runtime_seconds": 120,
+      "cores": 2,
+      "max_mem_size_mb": 4096,
+      "repetitions": 3
+    },
+    "rows": [
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.995388,
+        "duration_seconds": 87.3,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.99748,
+        "duration_seconds": 87.6,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.997847,
+        "duration_seconds": 89.6,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.919892,
+        "duration_seconds": 71.5,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.907515,
+        "duration_seconds": 73.9,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.920024,
+        "duration_seconds": 72.2,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.76619,
+        "duration_seconds": 71.7,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 71.8,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 72.4,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.995388,
+        "duration_seconds": 85.9,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.997477,
+        "duration_seconds": 85.6,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.99785,
+        "duration_seconds": 84.6,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.919892,
+        "duration_seconds": 71.4,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.907515,
+        "duration_seconds": 71.0,
+        "repetition": 0
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.920024,
+        "duration_seconds": 73.5,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.753333,
+        "duration_seconds": 72.1,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 70.5,
+        "repetition": 0
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 69.5,
+        "repetition": 0
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.995388,
+        "duration_seconds": 92.0,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.997447,
+        "duration_seconds": 83.0,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.997847,
+        "duration_seconds": 90.1,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.919892,
+        "duration_seconds": 72.4,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.907515,
+        "duration_seconds": 72.0,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.920024,
+        "duration_seconds": 83.4,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.762381,
+        "duration_seconds": 70.7,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 75.3,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 73.5,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.995388,
+        "duration_seconds": 88.2,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.997477,
+        "duration_seconds": 84.8,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.997847,
+        "duration_seconds": 85.8,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.919892,
+        "duration_seconds": 75.0,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.907515,
+        "duration_seconds": 79.4,
+        "repetition": 1
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.920024,
+        "duration_seconds": 74.1,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.752381,
+        "duration_seconds": 75.9,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 70.8,
+        "repetition": 1
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 73.1,
+        "repetition": 1
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.995388,
+        "duration_seconds": 92.9,
+        "repetition": 2
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.997477,
+        "duration_seconds": 78.8,
+        "repetition": 2
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.997857,
+        "duration_seconds": 86.4,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.919892,
+        "duration_seconds": 80.9,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.907515,
+        "duration_seconds": 81.1,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.920024,
+        "duration_seconds": 69.0,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.734286,
+        "duration_seconds": 71.9,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 76.3,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 74.1,
+        "repetition": 2
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.995388,
+        "duration_seconds": 91.5,
+        "repetition": 2
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.997484,
+        "duration_seconds": 85.4,
+        "repetition": 2
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.997821,
+        "duration_seconds": 91.8,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.919892,
+        "duration_seconds": 75.9,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.907515,
+        "duration_seconds": 75.0,
+        "repetition": 2
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.920024,
+        "duration_seconds": 68.2,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.755238,
+        "duration_seconds": 69.5,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 70.6,
+        "repetition": 2
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 73.3,
+        "repetition": 2
+      }
+    ],
+    "executions": [
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000/seed-45",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=45",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000/amlb-45.log",
+        "seed": 45,
+        "arm": "final",
+        "repetition": 0,
+        "returncode": 0,
+        "seconds": 699.4428219795227
+      },
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000/seed-46",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=46",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000/amlb-46.log",
+        "seed": 46,
+        "arm": "final",
+        "repetition": 0,
+        "returncode": 0,
+        "seconds": 685.5772819519043
+      },
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001/seed-45",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=45",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001/amlb-45.log",
+        "seed": 45,
+        "arm": "final",
+        "repetition": 1,
+        "returncode": 0,
+        "seconds": 713.9667112827301
+      },
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001/seed-46",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=46",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001/amlb-46.log",
+        "seed": 46,
+        "arm": "final",
+        "repetition": 1,
+        "returncode": 0,
+        "seconds": 708.5110447406769
+      },
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002/seed-45",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=45",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002/amlb-45.log",
+        "seed": 45,
+        "arm": "final",
+        "repetition": 2,
+        "returncode": 0,
+        "seconds": 712.9642252922058
+      },
+      {
+        "status": "ok",
+        "command": [
+          "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002/amlb-launcher.py",
+          "FEDOT",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002/tasks.yaml",
+          "minimal",
+          "-m",
+          "local",
+          "-s",
+          "skip",
+          "-p",
+          "1",
+          "-u",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002/user",
+          "-o",
+          "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002/seed-46",
+          "--session",
+          "evaluation",
+          "-X",
+          "seed=46",
+          "-f",
+          "3",
+          "4",
+          "5"
+        ],
+        "cwd": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+        "log": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002/amlb-46.log",
+        "seed": 46,
+        "arm": "final",
+        "repetition": 2,
+        "returncode": 0,
+        "seconds": 702.5846769809723
+      }
+    ],
+    "repetitions": [
+      {
+        "repetition": 0,
+        "artifact": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-000",
+        "status": "ok",
+        "error": null
+      },
+      {
+        "repetition": 1,
+        "artifact": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-001",
+        "status": "ok",
+        "error": null
+      },
+      {
+        "repetition": 2,
+        "artifact": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final/repetition-002",
+        "status": "ok",
+        "error": null
+      }
+    ],
+    "failures": [],
+    "imports": [
+      {
+        "pid": 630569,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 630981,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 631382,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 631904,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 632574,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 633262,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 633870,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 634566,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 635230,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 635911,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 636318,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 636720,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 637120,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 637803,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 638473,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 639136,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 639801,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 640471,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 641238,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 641719,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 642184,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 642664,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 643349,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 644078,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 644768,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 645496,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 646166,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 646959,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 647440,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 647909,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 648382,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 649110,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 649862,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 650561,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 651307,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 652057,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 674750,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 675243,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 675698,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 676174,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 676962,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 677705,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 678406,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 679173,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 679918,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 680692,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 681163,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 681632,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 682103,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 682832,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 683613,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 684322,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 685048,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      },
+      {
+        "pid": 685763,
+        "workspace": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace",
+        "fedot_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/__init__.py",
+        "api_file": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/20261220-195904-2bee6706/confirmation/final-workspace/fedot/api/main.py",
+        "adapter_script": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/exec.py",
+        "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "python_prefix": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv",
+        "preflight": false
+      }
+    ],
+    "aggregates": [
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.995388,
+        "duration_seconds": 90.73333333333335,
+        "mean": 0.995388,
+        "stddev": 0.0,
+        "observations": [
+          0.995388,
+          0.995388,
+          0.995388
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.997468,
+        "duration_seconds": 83.13333333333333,
+        "mean": 0.997468,
+        "stddev": 1.8248287590908345e-05,
+        "observations": [
+          0.99748,
+          0.997447,
+          0.997477
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.9978503333333334,
+        "duration_seconds": 88.7,
+        "mean": 0.9978503333333334,
+        "stddev": 5.773502691869983e-06,
+        "observations": [
+          0.997847,
+          0.997847,
+          0.997857
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.919892,
+        "duration_seconds": 74.93333333333334,
+        "mean": 0.919892,
+        "stddev": 0.0,
+        "observations": [
+          0.919892,
+          0.919892,
+          0.919892
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.907515,
+        "duration_seconds": 75.66666666666667,
+        "mean": 0.907515,
+        "stddev": 0.0,
+        "observations": [
+          0.907515,
+          0.907515,
+          0.907515
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.920024,
+        "duration_seconds": 74.86666666666667,
+        "mean": 0.920024,
+        "stddev": 0.0,
+        "observations": [
+          0.920024,
+          0.920024,
+          0.920024
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.7542856666666666,
+        "duration_seconds": 71.43333333333334,
+        "mean": 0.7542856666666666,
+        "stddev": 0.017424612487321883,
+        "observations": [
+          0.76619,
+          0.762381,
+          0.734286
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 74.46666666666665,
+        "mean": 0.764286,
+        "stddev": 0.0,
+        "observations": [
+          0.764286,
+          0.764286,
+          0.764286
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 73.33333333333333,
+        "mean": 0.828571,
+        "stddev": 0.0,
+        "observations": [
+          0.828571,
+          0.828571,
+          0.828571
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.995388,
+        "duration_seconds": 88.53333333333335,
+        "mean": 0.995388,
+        "stddev": 0.0,
+        "observations": [
+          0.995388,
+          0.995388,
+          0.995388
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.9974793333333333,
+        "duration_seconds": 85.26666666666667,
+        "mean": 0.9974793333333333,
+        "stddev": 4.041451884379496e-06,
+        "observations": [
+          0.997477,
+          0.997477,
+          0.997484
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.9978393333333333,
+        "duration_seconds": 87.39999999999999,
+        "mean": 0.9978393333333333,
+        "stddev": 1.594783161857949e-05,
+        "observations": [
+          0.99785,
+          0.997847,
+          0.997821
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.919892,
+        "duration_seconds": 74.10000000000001,
+        "mean": 0.919892,
+        "stddev": 0.0,
+        "observations": [
+          0.919892,
+          0.919892,
+          0.919892
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.907515,
+        "duration_seconds": 75.13333333333334,
+        "mean": 0.907515,
+        "stddev": 0.0,
+        "observations": [
+          0.907515,
+          0.907515,
+          0.907515
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.920024,
+        "duration_seconds": 71.93333333333334,
+        "mean": 0.920024,
+        "stddev": 0.0,
+        "observations": [
+          0.920024,
+          0.920024,
+          0.920024
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "score": 0.7536506666666667,
+        "duration_seconds": 72.5,
+        "mean": 0.7536506666666667,
+        "stddev": 0.0014547495775332985,
+        "observations": [
+          0.753333,
+          0.752381,
+          0.755238
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "score": 0.764286,
+        "duration_seconds": 70.63333333333334,
+        "mean": 0.764286,
+        "stddev": 0.0,
+        "observations": [
+          0.764286,
+          0.764286,
+          0.764286
+        ],
+        "repetitions": 3
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "score": 0.828571,
+        "duration_seconds": 71.96666666666665,
+        "mean": 0.828571,
+        "stddev": 0.0,
+        "observations": [
+          0.828571,
+          0.828571,
+          0.828571
+        ],
+        "repetitions": 3
+      }
+    ]
+  },
+  "comparison": {
+    "outcome": "INCONCLUSIVE",
+    "reason": "Per-unit regression safety is uncertain.",
+    "units": [
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "gain": 0.22119633333333344,
+        "margin": 0.000618919488571385,
+        "baseline": {
+          "task": "phishing",
+          "seed": 45,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.7741916666666666,
+          "duration_seconds": 89.0,
+          "mean": 0.7741916666666666,
+          "stddev": 0.0003094597442856925,
+          "observations": [
+            0.774549,
+            0.774013,
+            0.774013
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "phishing",
+          "seed": 45,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.995388,
+          "duration_seconds": 90.73333333333335,
+          "mean": 0.995388,
+          "stddev": 0.0,
+          "observations": [
+            0.995388,
+            0.995388,
+            0.995388
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.22057741384476207,
+        "upper": 0.2218152528219048,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "gain": 0.23226999999999998,
+        "margin": 0.0016373333333334905,
+        "baseline": {
+          "task": "phishing",
+          "seed": 45,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.765198,
+          "duration_seconds": 85.86666666666666,
+          "mean": 0.765198,
+          "stddev": 0.0004378915390824669,
+          "observations": [
+            0.764706,
+            0.765545,
+            0.765343
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "phishing",
+          "seed": 45,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.997468,
+          "duration_seconds": 83.13333333333333,
+          "mean": 0.997468,
+          "stddev": 1.8248287590908345e-05,
+          "observations": [
+            0.99748,
+            0.997447,
+            0.997477
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.23063266666666649,
+        "upper": 0.23390733333333347,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "phishing",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "gain": 0.2125313333333334,
+        "margin": 0.0005519468573452574,
+        "baseline": {
+          "task": "phishing",
+          "seed": 45,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.785319,
+          "duration_seconds": 89.10000000000001,
+          "mean": 0.785319,
+          "stddev": 9.179869280116219e-05,
+          "observations": [
+            0.785266,
+            0.785425,
+            0.785266
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "phishing",
+          "seed": 45,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.9978503333333334,
+          "duration_seconds": 88.7,
+          "mean": 0.9978503333333334,
+          "stddev": 5.773502691869983e-06,
+          "observations": [
+            0.997847,
+            0.997847,
+            0.997857
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.21197938647598816,
+        "upper": 0.21308328019067865,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "gain": 0.09084300000000001,
+        "margin": 0.0,
+        "baseline": {
+          "task": "churn",
+          "seed": 45,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.829049,
+          "duration_seconds": 74.96666666666667,
+          "mean": 0.829049,
+          "stddev": 0.0,
+          "observations": [
+            0.829049,
+            0.829049,
+            0.829049
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "churn",
+          "seed": 45,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.919892,
+          "duration_seconds": 74.93333333333334,
+          "mean": 0.919892,
+          "stddev": 0.0,
+          "observations": [
+            0.919892,
+            0.919892,
+            0.919892
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.09084300000000001,
+        "upper": 0.09084300000000001,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "gain": 0.10065999999999997,
+        "margin": 0.0,
+        "baseline": {
+          "task": "churn",
+          "seed": 45,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.806855,
+          "duration_seconds": 72.96666666666667,
+          "mean": 0.806855,
+          "stddev": 0.0,
+          "observations": [
+            0.806855,
+            0.806855,
+            0.806855
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "churn",
+          "seed": 45,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.907515,
+          "duration_seconds": 75.66666666666667,
+          "mean": 0.907515,
+          "stddev": 0.0,
+          "observations": [
+            0.907515,
+            0.907515,
+            0.907515
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.10065999999999997,
+        "upper": 0.10065999999999997,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "churn",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "gain": 0.11051,
+        "margin": 0.0,
+        "baseline": {
+          "task": "churn",
+          "seed": 45,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.809514,
+          "duration_seconds": 68.73333333333333,
+          "mean": 0.809514,
+          "stddev": 0.0,
+          "observations": [
+            0.809514,
+            0.809514,
+            0.809514
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "churn",
+          "seed": 45,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.920024,
+          "duration_seconds": 74.86666666666667,
+          "mean": 0.920024,
+          "stddev": 0.0,
+          "observations": [
+            0.920024,
+            0.920024,
+            0.920024
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.11051,
+        "upper": 0.11051,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 3,
+        "metric": "auc",
+        "gain": -0.02460333333333342,
+        "margin": 0.12609236629814938,
+        "baseline": {
+          "task": "credit-g",
+          "seed": 45,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.778889,
+          "duration_seconds": 72.46666666666667,
+          "mean": 0.778889,
+          "stddev": 0.02633032819772664,
+          "observations": [
+            0.760476,
+            0.809048,
+            0.767143
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "credit-g",
+          "seed": 45,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.7542856666666666,
+          "duration_seconds": 71.43333333333334,
+          "mean": 0.7542856666666666,
+          "stddev": 0.017424612487321883,
+          "observations": [
+            0.76619,
+            0.762381,
+            0.734286
+          ],
+          "repetitions": 3
+        },
+        "lower": -0.1506956996314828,
+        "upper": 0.10148903296481596,
+        "max_regression": 0.01,
+        "safety": "uncertain"
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 4,
+        "metric": "auc",
+        "gain": 0.0,
+        "margin": 0.0,
+        "baseline": {
+          "task": "credit-g",
+          "seed": 45,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.764286,
+          "duration_seconds": 74.96666666666667,
+          "mean": 0.764286,
+          "stddev": 0.0,
+          "observations": [
+            0.764286,
+            0.764286,
+            0.764286
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "credit-g",
+          "seed": 45,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.764286,
+          "duration_seconds": 74.46666666666665,
+          "mean": 0.764286,
+          "stddev": 0.0,
+          "observations": [
+            0.764286,
+            0.764286,
+            0.764286
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "credit-g",
+        "seed": 45,
+        "fold": 5,
+        "metric": "auc",
+        "gain": 0.0,
+        "margin": 0.0,
+        "baseline": {
+          "task": "credit-g",
+          "seed": 45,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.828571,
+          "duration_seconds": 72.93333333333334,
+          "mean": 0.828571,
+          "stddev": 0.0,
+          "observations": [
+            0.828571,
+            0.828571,
+            0.828571
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "credit-g",
+          "seed": 45,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.828571,
+          "duration_seconds": 73.33333333333333,
+          "mean": 0.828571,
+          "stddev": 0.0,
+          "observations": [
+            0.828571,
+            0.828571,
+            0.828571
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "gain": 0.221047,
+        "margin": 0.0002983398509530471,
+        "baseline": {
+          "task": "phishing",
+          "seed": 46,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.7743410000000001,
+          "duration_seconds": 88.76666666666665,
+          "mean": 0.7743410000000001,
+          "stddev": 5.864298764558438e-05,
+          "observations": [
+            0.774351,
+            0.774278,
+            0.774394
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "phishing",
+          "seed": 46,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.995388,
+          "duration_seconds": 88.53333333333335,
+          "mean": 0.995388,
+          "stddev": 0.0,
+          "observations": [
+            0.995388,
+            0.995388,
+            0.995388
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.22074866014904695,
+        "upper": 0.22134533985095303,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "gain": 0.23276299999999994,
+        "margin": 0.0019084031719389446,
+        "baseline": {
+          "task": "phishing",
+          "seed": 46,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.7647163333333333,
+          "duration_seconds": 87.5,
+          "mean": 0.7647163333333333,
+          "stddev": 0.0009541930272923411,
+          "observations": [
+            0.763633,
+            0.765432,
+            0.765084
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "phishing",
+          "seed": 46,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.9974793333333333,
+          "duration_seconds": 85.26666666666667,
+          "mean": 0.9974793333333333,
+          "stddev": 4.041451884379496e-06,
+          "observations": [
+            0.997477,
+            0.997477,
+            0.997484
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.230854596828061,
+        "upper": 0.23467140317193888,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "phishing",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "gain": 0.21236199999999994,
+        "margin": 0.015086509691332425,
+        "baseline": {
+          "task": "phishing",
+          "seed": 46,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.7854773333333334,
+          "duration_seconds": 86.96666666666665,
+          "mean": 0.7854773333333334,
+          "stddev": 0.00024299451296958623,
+          "observations": [
+            0.785213,
+            0.785528,
+            0.785691
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "phishing",
+          "seed": 46,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.9978393333333333,
+          "duration_seconds": 87.39999999999999,
+          "mean": 0.9978393333333333,
+          "stddev": 1.594783161857949e-05,
+          "observations": [
+            0.99785,
+            0.997847,
+            0.997821
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.1972754903086675,
+        "upper": 0.22744850969133237,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "gain": 0.09084300000000001,
+        "margin": 0.0,
+        "baseline": {
+          "task": "churn",
+          "seed": 46,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.829049,
+          "duration_seconds": 77.46666666666665,
+          "mean": 0.829049,
+          "stddev": 0.0,
+          "observations": [
+            0.829049,
+            0.829049,
+            0.829049
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "churn",
+          "seed": 46,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.919892,
+          "duration_seconds": 74.10000000000001,
+          "mean": 0.919892,
+          "stddev": 0.0,
+          "observations": [
+            0.919892,
+            0.919892,
+            0.919892
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.09084300000000001,
+        "upper": 0.09084300000000001,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "gain": 0.10065999999999997,
+        "margin": 0.0,
+        "baseline": {
+          "task": "churn",
+          "seed": 46,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.806855,
+          "duration_seconds": 74.33333333333334,
+          "mean": 0.806855,
+          "stddev": 0.0,
+          "observations": [
+            0.806855,
+            0.806855,
+            0.806855
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "churn",
+          "seed": 46,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.907515,
+          "duration_seconds": 75.13333333333334,
+          "mean": 0.907515,
+          "stddev": 0.0,
+          "observations": [
+            0.907515,
+            0.907515,
+            0.907515
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.10065999999999997,
+        "upper": 0.10065999999999997,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "churn",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "gain": 0.11051,
+        "margin": 0.0,
+        "baseline": {
+          "task": "churn",
+          "seed": 46,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.809514,
+          "duration_seconds": 71.89999999999999,
+          "mean": 0.809514,
+          "stddev": 0.0,
+          "observations": [
+            0.809514,
+            0.809514,
+            0.809514
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "churn",
+          "seed": 46,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.920024,
+          "duration_seconds": 71.93333333333334,
+          "mean": 0.920024,
+          "stddev": 0.0,
+          "observations": [
+            0.920024,
+            0.920024,
+            0.920024
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.11051,
+        "upper": 0.11051,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 3,
+        "metric": "auc",
+        "gain": -0.04111133333333328,
+        "margin": 0.10914413141041218,
+        "baseline": {
+          "task": "credit-g",
+          "seed": 46,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.794762,
+          "duration_seconds": 71.76666666666667,
+          "mean": 0.794762,
+          "stddev": 0.024744077836928953,
+          "observations": [
+            0.809048,
+            0.76619,
+            0.809048
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "credit-g",
+          "seed": 46,
+          "fold": 3,
+          "metric": "auc",
+          "score": 0.7536506666666667,
+          "duration_seconds": 72.5,
+          "mean": 0.7536506666666667,
+          "stddev": 0.0014547495775332985,
+          "observations": [
+            0.753333,
+            0.752381,
+            0.755238
+          ],
+          "repetitions": 3
+        },
+        "lower": -0.15025546474374546,
+        "upper": 0.0680327980770789,
+        "max_regression": 0.01,
+        "safety": "uncertain"
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 4,
+        "metric": "auc",
+        "gain": 0.0,
+        "margin": 0.0,
+        "baseline": {
+          "task": "credit-g",
+          "seed": 46,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.764286,
+          "duration_seconds": 71.3,
+          "mean": 0.764286,
+          "stddev": 0.0,
+          "observations": [
+            0.764286,
+            0.764286,
+            0.764286
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "credit-g",
+          "seed": 46,
+          "fold": 4,
+          "metric": "auc",
+          "score": 0.764286,
+          "duration_seconds": 70.63333333333334,
+          "mean": 0.764286,
+          "stddev": 0.0,
+          "observations": [
+            0.764286,
+            0.764286,
+            0.764286
+          ],
+          "repetitions": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0,
+        "max_regression": 0.01,
+        "safety": "satisfied"
+      },
+      {
+        "task": "credit-g",
+        "seed": 46,
+        "fold": 5,
+        "metric": "auc",
+        "gain": 0.0,
+        "margin": 0.07697926609159106,
+        "baseline": {
+          "task": "credit-g",
+          "seed": 46,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.828571,
+          "duration_seconds": 73.3,
+          "mean": 0.828571,
+          "stddev": 0.0,
+          "observations": [
+            0.828571,
+            0.828571,
+            0.828571
+          ],
+          "repetitions": 3
+        },
+        "candidate": {
+          "task": "credit-g",
+          "seed": 46,
+          "fold": 5,
+          "metric": "auc",
+          "score": 0.828571,
+          "duration_seconds": 71.96666666666665,
+          "mean": 0.828571,
+          "stddev": 0.0,
+          "observations": [
+            0.828571,
+            0.828571,
+            0.828571
+          ],
+          "repetitions": 3
+        },
+        "lower": -0.07697926609159106,
+        "upper": 0.07697926609159106,
+        "max_regression": 0.01,
+        "safety": "uncertain"
+      }
+    ],
+    "mean_gain": 0.10391561111111111,
+    "noise_margin": 0.01846206756631262,
+    "lower": 0.08545354354479849,
+    "upper": 0.12237767867742373,
+    "regression_safety": "noise_aware",
+    "diagnostics": {
+      "classification": "performance_uncertainty",
+      "failure_kinds": [],
+      "failures": [],
+      "arms": {
+        "baseline": {
+          "status": "ok",
+          "valid_observations": 54
+        },
+        "candidate": {
+          "status": "ok",
+          "valid_observations": 54
+        }
+      },
+      "attribution": "Observed arm is recorded; candidate causality is not established."
+    },
+    "calibration": {
+      "signature": {
+        "benchmark": {
+          "repetitions": 3,
+          "screening": {
+            "datasets": [
+              {
+                "name": "phishing",
+                "openml_task_id": 359971,
+                "metric": "auc"
+              }
+            ],
+            "seeds": [
+              42,
+              43
+            ],
+            "folds": [
+              0,
+              1,
+              2
+            ]
+          },
+          "confirmation": {
+            "datasets": [
+              {
+                "name": "phishing",
+                "openml_task_id": 359971,
+                "metric": "auc"
+              },
+              {
+                "name": "churn",
+                "openml_task_id": 359968,
+                "metric": "auc"
+              },
+              {
+                "name": "credit-g",
+                "openml_task_id": 31,
+                "metric": "auc"
+              }
+            ],
+            "seeds": [
+              45,
+              46
+            ],
+            "folds": [
+              3,
+              4,
+              5
+            ]
+          },
+          "max_runtime_seconds": 120,
+          "cores": 2,
+          "max_mem_size_mb": 4096
+        },
+        "phase": "confirmation",
+        "base_commit": "af30920c620b8ef5dde1e09a8ee6604ee3344620",
+        "environment": {
+          "amlb_repo": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark",
+          "fedot_repo": "/home/vvbach/Documents/FEDOT-workspace/FEDOT",
+          "python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+          "amlb_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/.venv/bin/python",
+          "fedot_python": "/home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/bin/python"
+        },
+        "amlb_commit": "dfe8d21871e2dec2b7cab6c9fbfe3575ce4dadc6"
+      },
+      "conditions": {
+        "datasets": [
+          {
+            "name": "phishing",
+            "openml_task_id": 359971,
+            "metric": "auc"
+          },
+          {
+            "name": "churn",
+            "openml_task_id": 359968,
+            "metric": "auc"
+          },
+          {
+            "name": "credit-g",
+            "openml_task_id": 31,
+            "metric": "auc"
+          }
+        ],
+        "seeds": [
+          45,
+          46
+        ],
+        "folds": [
+          3,
+          4,
+          5
+        ],
+        "max_runtime_seconds": 120,
+        "cores": 2,
+        "max_mem_size_mb": 4096,
+        "repetitions": 3
+      },
+      "units": [
+        {
+          "task": "phishing",
+          "seed": 45,
+          "fold": 3,
+          "metric": "auc",
+          "noise": 0.00024383054224881446
+        },
+        {
+          "task": "phishing",
+          "seed": 45,
+          "fold": 4,
+          "metric": "auc",
+          "noise": 0.0008186666666667453
+        },
+        {
+          "task": "phishing",
+          "seed": 45,
+          "fold": 5,
+          "metric": "auc",
+          "noise": 0.0002759734286726287
+        },
+        {
+          "task": "churn",
+          "seed": 45,
+          "fold": 3,
+          "metric": "auc",
+          "noise": 0.0
+        },
+        {
+          "task": "churn",
+          "seed": 45,
+          "fold": 4,
+          "metric": "auc",
+          "noise": 0.0
+        },
+        {
+          "task": "churn",
+          "seed": 45,
+          "fold": 5,
+          "metric": "auc",
+          "noise": 0.0
+        },
+        {
+          "task": "credit-g",
+          "seed": 45,
+          "fold": 3,
+          "metric": "auc",
+          "noise": 0.06304618314907469
+        },
+        {
+          "task": "credit-g",
+          "seed": 45,
+          "fold": 4,
+          "metric": "auc",
+          "noise": 0.0
+        },
+        {
+          "task": "credit-g",
+          "seed": 45,
+          "fold": 5,
+          "metric": "auc",
+          "noise": 0.0
+        },
+        {
+          "task": "phishing",
+          "seed": 46,
+          "fold": 3,
+          "metric": "auc",
+          "noise": 0.00014916992547652356
+        },
+        {
+          "task": "phishing",
+          "seed": 46,
+          "fold": 4,
+          "metric": "auc",
+          "noise": 0.0007270813801310952
+        },
+        {
+          "task": "phishing",
+          "seed": 46,
+          "fold": 5,
+          "metric": "auc",
+          "noise": 0.0075432548456662125
+        },
+        {
+          "task": "churn",
+          "seed": 46,
+          "fold": 3,
+          "metric": "auc",
+          "noise": 0.0
+        },
+        {
+          "task": "churn",
+          "seed": 46,
+          "fold": 4,
+          "metric": "auc",
+          "noise": 0.0
+        },
+        {
+          "task": "churn",
+          "seed": 46,
+          "fold": 5,
+          "metric": "auc",
+          "noise": 0.0
+        },
+        {
+          "task": "credit-g",
+          "seed": 46,
+          "fold": 3,
+          "metric": "auc",
+          "noise": 0.05457206570520609
+        },
+        {
+          "task": "credit-g",
+          "seed": 46,
+          "fold": 4,
+          "metric": "auc",
+          "noise": 0.0
+        },
+        {
+          "task": "credit-g",
+          "seed": 46,
+          "fold": 5,
+          "metric": "auc",
+          "noise": 0.03848963304579553
+        }
+      ],
+      "source_report": "/home/vvbach/Documents/FEDOT-workspace/fedot-agentic-research/experiments/phishing/reproducibility-20261218T185637Z-93addd75/report.json"
+    },
+    "calibration_sha256": "33c396335ee3c16940e834294808ff2104636ace452d2395cb5f5117dca23050"
+  }
+}

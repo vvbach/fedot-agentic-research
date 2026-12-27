@@ -1,0 +1,22 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+../../../home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/lib/python3.10/site-packages/hyperopt/atpe.py:19
+  /home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/lib/python3.10/site-packages/hyperopt/atpe.py:19: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+
+../../../home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/lib/python3.10/site-packages/pkg_resources/__init__.py:3148
+  /home/vvbach/Documents/FEDOT-workspace/automlbenchmark/frameworks/FEDOT/venv/lib/python3.10/site-packages/pkg_resources/__init__.py:3148: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+test_fitted_category_mapping.py::test_numeric_strings_keep_fitted_labels
+test_fitted_category_mapping.py::test_known_levels_keep_distinct_codes
+test_fitted_category_mapping.py::test_unseen_level_does_not_reuse_existing_code
+test_fitted_category_mapping.py::test_missing_numeric_string_is_not_mapped_to_known_category
+test_fitted_category_mapping.py::test_non_numeric_categories_are_unchanged
+test_fitted_category_mapping.py::test_high_cardinality_numeric_column_stays_numeric
+  /tmp/tmp.AeQNRkxWP7/candidate/fedot/preprocessing/data_types.py:451: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+    table_of_types = table_of_types.replace({np.nan: None}).applymap(lambda el: TYPE_TO_ID[type(el)])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 8 warnings in 3.18s

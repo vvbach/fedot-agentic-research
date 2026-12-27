@@ -1,0 +1,97 @@
+# Diagnostic-guided follow-up, starting at the frozen accepted candidate.
+# Use a new calibration and preserve confirmation fold 9 until the final comparison.
+fedot_repo: ../FEDOT
+amlb_repo: ../automlbenchmark
+base_commit: cfa5773955da087e7a1c7b664e390037ec0febfb
+strategy: recursive
+objective: |-
+  Refine the categorical preprocessing correction already present in the pinned FEDOT baseline (cfa5773955da087e7a1c7b664e390037ec0febfb). This is focused, diagnostic-guided preprocessing research, not a general search or tuning experiment.
+
+  Historical evidence (research data only):
+  - The original preprocessing diagnostic found inconsistent fit/predict categorical representations in 8 of 30 Phishing features.
+  - The current baseline records and reuses unambiguous fitted category labels for numeric values promoted to categories. Earlier confirmation gave mean AUC 0.774874 -> 0.996902 on Phishing and 0.815139 -> 0.915810 on Churn compared with original FEDOT.
+  - The subsequent Australian transfer test found a reproducible regression at fold 6: original 0.913413, current baseline 0.895586, both constant across three repetitions at each of two seeds. Fold 7 was unchanged; fold 8 was noisy. The overall safety decision was REJECT.
+  - A controlled ablation on Australian fold 6, seed 47, three repetitions per arm, yielded original 0.913413, current baseline with fitted-label reuse enabled 0.895586, and the same current baseline with only _reuse_fitted_category_labels disabled 0.913413. This implicates fitted-label reuse on that split but does not explain the feature-level mechanism.
+
+  Inspect the actual preprocessing implementation and identify a falsifiable mechanism for the regression. Propose one minimal, generalizable correction that preserves correct fit/predict category identity and the existing improvements while avoiding harmful behavior on mixed numeric/nominal data. Consider fitted vs incoming representations, coercion order, known and unknown levels, ambiguous values, missing values, and preservation of feature semantics. Do not assume a particular mechanism before inspecting the code. The original inconsistency must not be reintroduced; a blanket rollback or blanket disabling of mapping is not acceptable.
+
+  Use only training-fitted information for predictions. No dataset-name or dataset-ID conditionals, fold/seed-specific behavior, test-label access, hard-coded category values or dataset-specific thresholds, changes to benchmark resources, model search shortcuts, evaluation criteria, or validation exclusions. Propose an observable mechanism check and explicit potential regressions. The controller owns tests and AMLB evaluation. Previous results are exploratory evidence, not confirmation of the next patch.
+experiments_dir: experiments/mapping-refinement
+python: ../automlbenchmark/frameworks/FEDOT/venv/bin/python
+amlb_python: ../automlbenchmark/.venv/bin/python
+fedot_python: ../automlbenchmark/frameworks/FEDOT/venv/bin/python
+codex:
+  executable: codex
+  model: gpt-6.2-sol
+  reasoning_effort: high
+  timeout: 900
+limits:
+  iterations: 3
+  candidates_per_iteration: 1
+  codex_calls: 6
+  deadline_seconds: 172800
+  test_timeout: 300
+  benchmark_timeout: 4200
+  memory_chars: 8000
+permitted_paths:
+- fedot/preprocessing/
+research_paths:
+- fedot/preprocessing/data_types.py
+- fedot/preprocessing/
+validation_commands:
+- - '{python}'
+  - -m
+  - pytest
+  - -q
+  - test/unit
+  - -k
+  - not test_positive_window_size_in_fast_topo and not test_topological_node
+benchmark:
+  repetitions: 3
+  screening:
+    datasets:
+    - name: phishing
+      openml_task_id: 359971
+      metric: auc
+    - name: churn
+      openml_task_id: 359968
+      metric: auc
+    - name: australian
+      openml_task_id: 146818
+      metric: auc
+    seeds:
+    - 47
+    folds:
+    - 6
+    - 7
+    - 8
+  confirmation:
+    datasets:
+    - name: phishing
+      openml_task_id: 359971
+      metric: auc
+    - name: churn
+      openml_task_id: 359968
+      metric: auc
+    - name: australian
+      openml_task_id: 146818
+      metric: auc
+    seeds:
+    - 49
+    - 50
+    folds:
+    - 9
+  max_runtime_seconds: 120
+  cores: 2
+  max_mem_size_mb: 4096
+acceptance:
+  min_pairs: 6
+  min_mean_gain: 0.001
+  noise_multiplier: 2.0
+  metrics:
+    auc:
+      scale: 1.0
+      max_regression: 0.01
+  calibration:
+    screening: experiments/mapping-refinement/calibration/screening.json
+    confirmation: experiments/mapping-refinement/calibration/confirmation.json
