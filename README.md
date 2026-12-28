@@ -20,7 +20,7 @@ low-cardinality numerical features during prediction.
 - Modified file: `fedot/preprocessing/data_types.py`
 - Baseline commit: `af30920c`
 - Candidate commit: `cfa57739`
-- FEDOT Pull Request: [PR_URL]
+- FEDOT Pull Request: [#1484](https://github.com/aimclub/FEDOT/pull/1484)
 
 ## Ablation results
 
